@@ -10,7 +10,8 @@
     }
   ],
   "anonymous_placeholder_retained": false,
-  "public_repository_url_asserted": false,
+  "public_repository_url_asserted": true,
+  "public_repository_url": "https://github.com/XiangqianHuang/SCARF-TDSC",
   "template": {
     "class": "IEEEtran.cls",
     "version": "1.8b",
@@ -150,11 +151,11 @@
   "pdf": {
     "main": {
       "pages": 8,
-      "sha256": "6ed9eed75efdfa6adfdacfdca2ec7cb2230ecad14ae83a2f8858a75e7d0e3d4b"
+      "sha256": "cf0b167f63faf4154e6ad7b5fae2f3f692d8b4d330c9e53dd65ca0f12eff64e6"
     },
     "supplement": {
       "pages": 13,
-      "sha256": "c0cfff6421ce55cdebf0df6d6cd55434608af727cf6c5fc0565facb9b975bfee"
+      "sha256": "2678f44f93e8e7979ee6c915fb56e2e70dac841ae83c9d7882ccb462b5b3253d"
     }
   },
   "verification": {
@@ -180,7 +181,7 @@
     "IEEEtran.bst": "314f0ece704568faf827011bac498650691b2b5ee06320720830e782416d5a5f",
     "IEEEtran.cls": "da751920a317ed318b7b5cd7fa585a6cc7d28502d457856382e9be24b10a3bd7",
     "LICENSE": "2541369f1ddc356c1e415aeb585be2d2fd3c3afe3aba45bafaed7315b075d947",
-    "README.md": "27d34ae4c7570e6f8b5e861050ff1a266f00070ae91582e79abf1ff8e34bb2a9",
+    "README.md": "1b01434dc60a0e6d49f9fb7f2d317e8ee4769c2c7802c1d825adf92e92fa9046",
     "algorithm.sty": "b75e7b673bc8ff6c038d1a54bebd3a8d1c76efddce02c10bdad88df66a061422",
     "algorithmic.sty": "f7c85214bfa2c621f80fe79cf87260fa64a7b57f8ef24c7939493a7d00353e16",
     "data/EXPERIMENTS_LOG.md": "a2b1c46509e17bbcef77f0a8836235a1b65bfe0f20f23d3a1a4f3380f248e811",
@@ -398,7 +399,7 @@
     "scripts/adaptive_attack.py": "fc68c2dc926d135f02782e600a1c37be3a89138cb59762506fc0665add65f599",
     "scripts/analyze_adaptive_expansion.py": "51b084877044208ec6d001f6fb82db1eb0d7a28e132049816b225786070ab9ab",
     "scripts/analyze_large_audit.py": "7f5e17a7bf5c4645d05f121f79111c79fbf01e96d11a1d3b92eec012471b95b8",
-    "scripts/build_manifest.py": "4f04cea2c543a092649bc70538880c47e8a9ce80a655a414d80ae6e766b7059e",
+    "scripts/build_manifest.py": "4a16ec79b1e36d969f1352fdc843ee59c3edc88948574f0b11a514d001c3f469",
     "scripts/evaluate_defenses.py": "08b5d2e04d7e473765b93df8d8eb4c9b888cc629b175a47397d846a79e579342",
     "scripts/fetch_checkpoint.py": "2815e761424c6932156f580940fef10078a092b3cce481df7190c39a37d7714b",
     "scripts/fetch_labels.py": "78404c98356852c5458b80b6ae6bf7a23201b5ebe76579740844bc04ec5b2c35",
