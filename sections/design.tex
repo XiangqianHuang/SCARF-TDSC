@@ -1,0 +1,54 @@
+\section{SCARF Design}
+\subsection{Public-Saliency Calibration}
+SCARF ranks decoys by their local effect on sequence reconstruction rather than by frequency or route similarity alone. Calibration uses only the published inverter, public routes, and aligned public OpenWebText labels. Let \(x_{p,l,e}\in\{0,1\}\) indicate whether expert \(e\) is present in the multi-hot observation. At a clean public route \(R\), we differentiate reconstruction NLL and average over positions where \(e\notin R_{p,l}\):
+\begin{equation}
+a_{l,e}=\frac{1}{|\mathcal N_{l,e}|}\sum_{(p,R,y)\in\mathcal N_{l,e}}
+\frac{\partial\,[-\log P_\theta(y_p\mid R)]}{\partial x_{p,l,e}}.
+\label{eq:saliency}
+\end{equation}
+A larger \(a_{l,e}\) means that locally activating the additional expert tends to increase reconstruction NLL. The derivative passes through the route encoder, sequence blocks, normalization, and vocabulary projection, but model parameters remain frozen. This resembles adversarial input saliency~\cite{goodfellow2015explaining}, except that only public clean inputs are differentiated and real routes are never perturbed. Calibration uses 4,096 public tokens and produces the \(24\times32\) matrix in Fig.~\ref{fig:atlas}. The rule was frozen after development and before either confirmation interval was evaluated.
+
+\begin{figure}[t]
+\centering\includegraphics[width=0.94\columnwidth]{figures/saliency_map.pdf}
+\Description{A 24 by 32 matrix of standardized public NLL saliency, with a star marking the highest-saliency expert in each MoE layer.}
+\caption{\textbf{Public decoy saliency across MoE layers.} Color shows the per-layer standardized mean NLL derivative in~\eqref{eq:saliency}; stars mark each layer's maximum. Standardization affects display units, not within-layer rankings.}
+\label{fig:atlas}
+\end{figure}
+
+\subsection{Exact-Budget Selection}
+Let \(\pi_l\) sort experts by descending \(a_{l,e}\), with ties broken by identity. At each token and layer, SCARF selects
+\begin{equation}
+D_{p,l}=\operatorname{First}_{d}\{e\in\pi_l:e\notin R_{p,l}\},\qquad
+O_{p,l}=R_{p,l}\cup D_{p,l}.
+\label{eq:saturation}
+\end{equation}
+Real experts inside the high-saliency prefix displace decoys rather than being removed. Hence \(|D_{p,l}|=d\) and \(|O_{p,l}|=K+d\) for every \(d\le E-K\). Algorithm~\ref{alg:scarf} performs only ranking lookup, exclusion, and anchor reads at serving time; it requires no labels, backpropagation, cover library, or budget-specific weights.
+
+\begin{algorithm}[t]
+\caption{\textbf{SCARF: output-preserving identity-set construction}}
+\label{alg:scarf}
+\small
+\begin{algorithmic}[1]
+\REQUIRE Real block \(R\), frozen public saliency \(a\), budget \(d\)
+\FORALL{\(l\in[0,L)\)}
+  \STATE \(\pi_l\gets\) experts sorted by descending \(a_{l,e}\)
+\ENDFOR
+\FORALL{\(p\in[0,32),\ l\in[0,L)\)}
+  \STATE \(D_{p,l}\gets\) first \(d\) experts in \(\pi_l\) absent from \(R_{p,l}\)
+  \STATE \(O_{p,l}\gets R_{p,l}\cup D_{p,l}\)
+  \FORALL{\(e\in D_{p,l}\)}
+    \STATE Touch one read-only anchor for \(e\); discard the value
+  \ENDFOR
+  \STATE Execute and combine only original experts \(R_{p,l}\)
+\ENDFOR
+\RETURN \(\{O_{p,l}\}\); real numerical expert execution is unchanged
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{Numerical Output Invariance}
+Decoys receive no activations, execute no expert network, and carry zero combination weight. If \(y\) and \(\widetilde y\) are the undefended and defended numerical outputs,
+\begin{equation}
+\widetilde y_{p,l}=\sum_{e\in R_{p,l}}w_{p,l,e}f_{l,e}(x_{p,l})=y_{p,l}.
+\label{eq:invariance}
+\end{equation}
+Output preservation is an engineering constraint for services that require exact behavior, reproducibility, or downstream validation; deployments that tolerate numerical perturbation may prefer replacement or calibrated noise. Equation~\eqref{eq:invariance} follows from the unchanged weighted sum, not from an accuracy approximation. The saliency prior supplies the missing attack-specific signal, but its deterministic saturation also gives an adaptive attacker a stable artifact to learn. The evaluation therefore treats adaptation as a primary comparison rather than an auxiliary robustness check.

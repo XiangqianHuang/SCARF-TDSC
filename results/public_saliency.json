@@ -1,0 +1,176 @@
+{
+  "config": {
+    "tokens": 4096,
+    "batch_size": 4,
+    "out": "results/public_saliency.npz",
+    "checkpoint": "/tmp/scarf_inverter_v5.pt"
+  },
+  "public_interval": [
+    0,
+    4096
+  ],
+  "checkpoint_sha256": "cdd543a72c69c4fb09af82551627dca7ef79a1d750e257e972b731c27cc5c9ef",
+  "history": [
+    {
+      "tokens_processed": 128,
+      "loss": 2.3100199699401855,
+      "elapsed_s": 0.8575925827026367
+    },
+    {
+      "tokens_processed": 256,
+      "loss": 2.064265251159668,
+      "elapsed_s": 1.602041482925415
+    },
+    {
+      "tokens_processed": 384,
+      "loss": 2.038978099822998,
+      "elapsed_s": 2.3672947883605957
+    },
+    {
+      "tokens_processed": 512,
+      "loss": 1.703627109527588,
+      "elapsed_s": 3.172508478164673
+    },
+    {
+      "tokens_processed": 640,
+      "loss": 2.0095038414001465,
+      "elapsed_s": 3.9928243160247803
+    },
+    {
+      "tokens_processed": 768,
+      "loss": 2.9000895023345947,
+      "elapsed_s": 4.827967882156372
+    },
+    {
+      "tokens_processed": 896,
+      "loss": 2.3852410316467285,
+      "elapsed_s": 5.629969358444214
+    },
+    {
+      "tokens_processed": 1024,
+      "loss": 2.113482713699341,
+      "elapsed_s": 6.428865194320679
+    },
+    {
+      "tokens_processed": 1152,
+      "loss": 2.1310312747955322,
+      "elapsed_s": 7.283277988433838
+    },
+    {
+      "tokens_processed": 1280,
+      "loss": 2.3960013389587402,
+      "elapsed_s": 8.096656084060669
+    },
+    {
+      "tokens_processed": 1408,
+      "loss": 2.1549596786499023,
+      "elapsed_s": 8.930019855499268
+    },
+    {
+      "tokens_processed": 1536,
+      "loss": 1.8489359617233276,
+      "elapsed_s": 9.719292402267456
+    },
+    {
+      "tokens_processed": 1664,
+      "loss": 1.8806893825531006,
+      "elapsed_s": 10.54964828491211
+    },
+    {
+      "tokens_processed": 1792,
+      "loss": 2.1106677055358887,
+      "elapsed_s": 11.355573654174805
+    },
+    {
+      "tokens_processed": 1920,
+      "loss": 1.7000738382339478,
+      "elapsed_s": 12.190416812896729
+    },
+    {
+      "tokens_processed": 2048,
+      "loss": 2.1438379287719727,
+      "elapsed_s": 12.992486715316772
+    },
+    {
+      "tokens_processed": 2176,
+      "loss": 2.0531201362609863,
+      "elapsed_s": 13.787760257720947
+    },
+    {
+      "tokens_processed": 2304,
+      "loss": 2.1453158855438232,
+      "elapsed_s": 14.579949140548706
+    },
+    {
+      "tokens_processed": 2432,
+      "loss": 2.2002203464508057,
+      "elapsed_s": 15.402839183807373
+    },
+    {
+      "tokens_processed": 2560,
+      "loss": 2.11617112159729,
+      "elapsed_s": 16.19044804573059
+    },
+    {
+      "tokens_processed": 2688,
+      "loss": 2.365917921066284,
+      "elapsed_s": 17.027799606323242
+    },
+    {
+      "tokens_processed": 2816,
+      "loss": 2.090069055557251,
+      "elapsed_s": 17.81570601463318
+    },
+    {
+      "tokens_processed": 2944,
+      "loss": 2.379532814025879,
+      "elapsed_s": 18.63760209083557
+    },
+    {
+      "tokens_processed": 3072,
+      "loss": 1.9358487129211426,
+      "elapsed_s": 19.438689470291138
+    },
+    {
+      "tokens_processed": 3200,
+      "loss": 1.7784535884857178,
+      "elapsed_s": 20.267674684524536
+    },
+    {
+      "tokens_processed": 3328,
+      "loss": 1.8332467079162598,
+      "elapsed_s": 21.093921899795532
+    },
+    {
+      "tokens_processed": 3456,
+      "loss": 2.4464056491851807,
+      "elapsed_s": 21.8860924243927
+    },
+    {
+      "tokens_processed": 3584,
+      "loss": 1.994194746017456,
+      "elapsed_s": 22.67313504219055
+    },
+    {
+      "tokens_processed": 3712,
+      "loss": 2.117396116256714,
+      "elapsed_s": 23.504632472991943
+    },
+    {
+      "tokens_processed": 3840,
+      "loss": 1.7844250202178955,
+      "elapsed_s": 24.32662868499756
+    },
+    {
+      "tokens_processed": 3968,
+      "loss": 2.237884044647217,
+      "elapsed_s": 25.143604040145874
+    },
+    {
+      "tokens_processed": 4096,
+      "loss": 2.2220113277435303,
+      "elapsed_s": 25.93783974647522
+    }
+  ],
+  "interpretation": "higher mean NLL derivative is preferred for a non-real decoy"
+}

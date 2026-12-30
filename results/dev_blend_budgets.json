@@ -1,0 +1,91 @@
+{
+  "config": {
+    "tokens": 8192,
+    "start": 24576,
+    "batch_size": 8,
+    "out": "results/dev_blend_budgets.json",
+    "checkpoint": "/tmp/scarf_inverter_v5.pt",
+    "methods": "popular,sblend50",
+    "ds": "1,2,4,8",
+    "save_details": true
+  },
+  "token_start": 100956801,
+  "results": {
+    "clean": {
+      "top1": 0.8934326171875,
+      "top5": 0.930419921875,
+      "top10": 0.9381103515625,
+      "nll": 0.8444466590881348,
+      "mean_target_probability": 0.8498539924621582,
+      "median_target_probability": 0.9990782141685486,
+      "mean_margin": 7.578638553619385,
+      "tokens": 8192
+    },
+    "popular_d1": {
+      "top1": 0.8369140625,
+      "top5": 0.9078369140625,
+      "top10": 0.9190673828125,
+      "nll": 1.1980466842651367,
+      "mean_target_probability": 0.7741578221321106,
+      "median_target_probability": 0.9962548017501831,
+      "mean_margin": 6.30190372467041,
+      "tokens": 8192,
+      "route_fidelity": 1.0
+    },
+    "popular_d2": {
+      "top1": 0.7244873046875,
+      "top5": 0.8349609375,
+      "top10": 0.859130859375,
+      "nll": 2.187952995300293,
+      "mean_target_probability": 0.6039574146270752,
+      "median_target_probability": 0.8883155584335327,
+      "mean_margin": 3.7479047775268555,
+      "tokens": 8192,
+      "route_fidelity": 1.0
+    },
+    "popular_d4": {
+      "top1": 0.4656982421875,
+      "top5": 0.615478515625,
+      "top10": 0.6607666015625,
+      "nll": 4.3660502433776855,
+      "mean_target_probability": 0.3105636239051819,
+      "median_target_probability": 0.03032166138291359,
+      "mean_margin": -0.33827438950538635,
+      "tokens": 8192,
+      "route_fidelity": 1.0
+    },
+    "popular_d8": {
+      "top1": 0.231201171875,
+      "top5": 0.353515625,
+      "top10": 0.3944091796875,
+      "nll": 8.78100299835205,
+      "mean_target_probability": 0.03430674225091934,
+      "median_target_probability": 7.805082714185119e-05,
+      "mean_margin": -2.6164166927337646,
+      "tokens": 8192,
+      "route_fidelity": 1.0
+    },
+    "sblend50_d1": {
+      "top1": 0.7646484375,
+      "top5": 0.859375,
+      "top10": 0.87890625,
+      "nll": 1.948020339012146,
+      "mean_target_probability": 0.6359704732894897,
+      "median_target_probability": 0.9248951077461243,
+      "mean_margin": 4.27183723449707,
+      "tokens": 8192,
+      "route_fidelity": 1.0
+    },
+    "sblend50_d2": {
+      "top1": 0.601318359375,
+      "top5": 0.74560546875,
+      "top10": 0.7745361328125,
+      "nll": 3.60414981842041,
+      "mean_target_probability": 0.382085382938385,
+      "median_target_probability": 0.13411355018615723,
+      "mean_margin": 1.439037799835205,
+      "tokens": 8192,
+      "route_fidelity": 1.0
+    }
+  }
+}

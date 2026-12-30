@@ -1,0 +1,47 @@
+[
+  {
+    "d": 1,
+    "shape": [
+      64,
+      24,
+      5
+    ],
+    "invariants": "pass"
+  },
+  {
+    "d": 2,
+    "shape": [
+      64,
+      24,
+      6
+    ],
+    "invariants": "pass"
+  },
+  {
+    "d": 4,
+    "shape": [
+      64,
+      24,
+      8
+    ],
+    "invariants": "pass"
+  },
+  {
+    "d": 8,
+    "shape": [
+      64,
+      24,
+      12
+    ],
+    "invariants": "pass"
+  },
+  {
+    "d": 12,
+    "shape": [
+      64,
+      24,
+      16
+    ],
+    "invariants": "pass"
+  }
+]

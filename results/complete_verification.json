@@ -1,0 +1,31 @@
+{
+  "all_checks_passed": true,
+  "mode": "summary-only",
+  "reports": {
+    "historical": {
+      "all_checks_passed": true,
+      "check_count": 474,
+      "report": "results/verification.json"
+    },
+    "large_audit": {
+      "all_checks_passed": true,
+      "check_count": 1566,
+      "report": "results/large_verification.json"
+    },
+    "adaptive": {
+      "all_checks_passed": true,
+      "check_count": 583,
+      "report": "results/adaptive_expanded_statistics.json"
+    },
+    "tdsc": {
+      "all_checks_passed": true,
+      "check_count": 1611,
+      "report": "results/tdsc_verification.json"
+    }
+  },
+  "raw_result_checks": 2623,
+  "total_checks_including_tdsc": 4234,
+  "model_inference_performed": false,
+  "adaptive_training_performed": false,
+  "note": "TDSC checks are separate from the 2,623 underlying result checks."
+}

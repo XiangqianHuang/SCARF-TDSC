@@ -1,0 +1,338 @@
+{
+  "status": "frozen_before_second_confirmation",
+  "selection_stage": 2,
+  "public_calibration_local": [
+    0,
+    16384
+  ],
+  "public_saliency_local": [
+    0,
+    4096
+  ],
+  "first_development_local": [
+    40960,
+    49152
+  ],
+  "second_development_audit_local": [
+    57344,
+    65536
+  ],
+  "second_confirmation_local": [
+    32768,
+    40960
+  ],
+  "second_confirmation_source": [
+    100948609,
+    100956801
+  ],
+  "split_verification": "No script or result scored local [32768,40960) before this freeze; evaluate_defenses start=32768 in legacy configs is an offset after calibration, corresponding to local 49152.",
+  "primary_metric": "top1; lower is better",
+  "frozen_rule": {
+    "method": "scarf3",
+    "all_budgets": "saliency",
+    "alpha": 1.0
+  },
+  "audit_results": {
+    "scarf2_d1": {
+      "confirm_scarf2.json": {
+        "top1": 0.8392333984375,
+        "top5": 0.9215087890625,
+        "top10": 0.9365234375,
+        "nll": 1.279583215713501,
+        "mean_target_probability": 0.7262251973152161,
+        "median_target_probability": 0.9864564538002014,
+        "mean_margin": 5.776215553283691,
+        "tokens": 8192,
+        "route_fidelity": 1.0
+      }
+    },
+    "scarf2_d2": {
+      "confirm_scarf2.json": {
+        "top1": 0.6817626953125,
+        "top5": 0.82177734375,
+        "top10": 0.847900390625,
+        "nll": 2.8055317401885986,
+        "mean_target_probability": 0.46718329191207886,
+        "median_target_probability": 0.38527828454971313,
+        "mean_margin": 2.6227240562438965,
+        "tokens": 8192,
+        "route_fidelity": 1.0
+      }
+    },
+    "scarf2_d4": {
+      "confirm_scarf2.json": {
+        "top1": 0.4415283203125,
+        "top5": 0.6527099609375,
+        "top10": 0.7025146484375,
+        "nll": 4.814557075500488,
+        "mean_target_probability": 0.24329334497451782,
+        "median_target_probability": 0.015024865046143532,
+        "mean_margin": -0.7310807704925537,
+        "tokens": 8192,
+        "route_fidelity": 1.0
+      }
+    },
+    "scarf2_d8": {
+      "confirm_scarf2.json": {
+        "top1": 0.112060546875,
+        "top5": 0.2744140625,
+        "top10": 0.3402099609375,
+        "nll": 9.182708740234375,
+        "mean_target_probability": 0.011950749903917313,
+        "median_target_probability": 7.352064130827785e-05,
+        "mean_margin": -3.515617847442627,
+        "tokens": 8192,
+        "route_fidelity": 1.0
+      }
+    },
+    "scarf2_d12": {
+      "confirm_scarf2.json": {
+        "top1": 0.013427734375,
+        "top5": 0.0401611328125,
+        "top10": 0.0579833984375,
+        "nll": 12.954310417175293,
+        "mean_target_probability": 4.537213681032881e-05,
+        "median_target_probability": 2.0534403120109346e-06,
+        "mean_margin": -4.847945213317871,
+        "tokens": 8192,
+        "route_fidelity": 1.0
+      }
+    },
+    "uniform_d1": {
+      "confirm_uniform_popular.json": {
+        "top1": 0.8955078125,
+        "top5": 0.9488525390625,
+        "top10": 0.9537353515625,
+        "nll": 0.816448450088501,
+        "mean_target_probability": 0.8219202756881714,
+        "median_target_probability": 0.9972200989723206,
+        "mean_margin": 6.995911121368408,
+        "tokens": 8192,
+        "route_fidelity": 1.0
+      }
+    },
+    "uniform_d2": {
+      "confirm_uniform_popular.json": {
+        "top1": 0.823486328125,
+        "top5": 0.91796875,
+        "top10": 0.9306640625,
+        "nll": 1.3609269857406616,
+        "mean_target_probability": 0.6966475248336792,
+        "median_target_probability": 0.9645586013793945,
+        "mean_margin": 5.047970294952393,
+        "tokens": 8192,
+        "route_fidelity": 1.0
+      }
+    },
+    "uniform_d4": {
+      "confirm_uniform_popular.json": {
+        "top1": 0.6439208984375,
+        "top5": 0.802490234375,
+        "top10": 0.839111328125,
+        "nll": 2.836430072784424,
+        "mean_target_probability": 0.43548744916915894,
+        "median_target_probability": 0.2783318758010864,
+        "mean_margin": 1.9926629066467285,
+        "tokens": 8192,
+        "route_fidelity": 1.0
+      }
+    },
+    "uniform_d8": {
+      "confirm_uniform_popular.json": {
+        "top1": 0.3045654296875,
+        "top5": 0.48486328125,
+        "top10": 0.54248046875,
+        "nll": 6.068452835083008,
+        "mean_target_probability": 0.11258064210414886,
+        "median_target_probability": 0.0020347919780761003,
+        "mean_margin": -1.6283385753631592,
+        "tokens": 8192,
+        "route_fidelity": 1.0
+      }
+    },
+    "uniform_d12": {
+      "confirm_uniform_popular.json": {
+        "top1": 0.1295166015625,
+        "top5": 0.2508544921875,
+        "top10": 0.3016357421875,
+        "nll": 8.223508834838867,
+        "mean_target_probability": 0.029892295598983765,
+        "median_target_probability": 0.00018387017189525068,
+        "mean_margin": -3.405590534210205,
+        "tokens": 8192,
+        "route_fidelity": 1.0
+      }
+    },
+    "popular_d1": {
+      "confirm_uniform_popular.json": {
+        "top1": 0.905517578125,
+        "top5": 0.9493408203125,
+        "top10": 0.954345703125,
+        "nll": 0.7458139657974243,
+        "mean_target_probability": 0.8483227491378784,
+        "median_target_probability": 0.9992811679840088,
+        "mean_margin": 7.816191673278809,
+        "tokens": 8192,
+        "route_fidelity": 1.0
+      }
+    },
+    "popular_d2": {
+      "confirm_popular_rest.json": {
+        "top1": 0.8084716796875,
+        "top5": 0.8941650390625,
+        "top10": 0.909912109375,
+        "nll": 1.4840738773345947,
+        "mean_target_probability": 0.7076507210731506,
+        "median_target_probability": 0.9854442477226257,
+        "mean_margin": 5.4574151039123535,
+        "tokens": 8192,
+        "route_fidelity": 1.0
+      }
+    },
+    "popular_d4": {
+      "confirm_popular_rest.json": {
+        "top1": 0.569580078125,
+        "top5": 0.7091064453125,
+        "top10": 0.750244140625,
+        "nll": 3.4478280544281006,
+        "mean_target_probability": 0.40615564584732056,
+        "median_target_probability": 0.14843428134918213,
+        "mean_margin": 1.0658278465270996,
+        "tokens": 8192,
+        "route_fidelity": 1.0
+      }
+    },
+    "popular_d8": {
+      "confirm_popular_rest.json": {
+        "top1": 0.3095703125,
+        "top5": 0.4378662109375,
+        "top10": 0.4755859375,
+        "nll": 8.175567626953125,
+        "mean_target_probability": 0.055784061551094055,
+        "median_target_probability": 0.00024504089378751814,
+        "mean_margin": -2.0548548698425293,
+        "tokens": 8192,
+        "route_fidelity": 1.0
+      }
+    },
+    "popular_d12": {
+      "confirm_popular_rest.json": {
+        "top1": 0.049560546875,
+        "top5": 0.1124267578125,
+        "top10": 0.1314697265625,
+        "nll": 12.295726776123047,
+        "mean_target_probability": 0.0013948403066024184,
+        "median_target_probability": 2.8285649023018777e-06,
+        "mean_margin": -4.850028038024902,
+        "tokens": 8192,
+        "route_fidelity": 1.0
+      }
+    },
+    "saliency_d4": {
+      "confirm_saliency.json": {
+        "top1": 0.2340087890625,
+        "top5": 0.4263916015625,
+        "top10": 0.491943359375,
+        "nll": 7.630982398986816,
+        "mean_target_probability": 0.041190050542354584,
+        "median_target_probability": 0.000555525766685605,
+        "mean_margin": -2.264355182647705,
+        "tokens": 8192,
+        "route_fidelity": 1.0
+      }
+    },
+    "saliency_d12": {
+      "confirm_saliency.json": {
+        "top1": 0.0084228515625,
+        "top5": 0.0389404296875,
+        "top10": 0.060302734375,
+        "nll": 10.98151969909668,
+        "mean_target_probability": 0.00028942717472091317,
+        "median_target_probability": 1.4288842066889629e-05,
+        "mean_margin": -4.783084869384766,
+        "tokens": 8192,
+        "route_fidelity": 1.0
+      }
+    },
+    "saliency_d1": {
+      "audit_saliency_budgets.json": {
+        "top1": 0.832763671875,
+        "top5": 0.923828125,
+        "top10": 0.937744140625,
+        "nll": 1.3769571781158447,
+        "mean_target_probability": 0.6969583034515381,
+        "median_target_probability": 0.9653514623641968,
+        "mean_margin": 5.240414142608643,
+        "tokens": 8192,
+        "route_fidelity": 1.0
+      }
+    },
+    "saliency_d2": {
+      "audit_saliency_budgets.json": {
+        "top1": 0.6414794921875,
+        "top5": 0.7791748046875,
+        "top10": 0.8116455078125,
+        "nll": 3.5169928073883057,
+        "mean_target_probability": 0.3638645112514496,
+        "median_target_probability": 0.13423553109169006,
+        "mean_margin": 1.530177354812622,
+        "tokens": 8192,
+        "route_fidelity": 1.0
+      }
+    },
+    "saliency_d8": {
+      "audit_saliency_budgets.json": {
+        "top1": 0.05078125,
+        "top5": 0.134765625,
+        "top10": 0.17822265625,
+        "nll": 9.559818267822266,
+        "mean_target_probability": 0.002858515363186598,
+        "median_target_probability": 5.851194873685017e-05,
+        "mean_margin": -4.250351905822754,
+        "tokens": 8192,
+        "route_fidelity": 1.0
+      }
+    },
+    "scarf_d4": {
+      "confirm_components.json": {
+        "top1": 0.4976806640625,
+        "top5": 0.6978759765625,
+        "top10": 0.7437744140625,
+        "nll": 4.055822372436523,
+        "mean_target_probability": 0.3308224081993103,
+        "median_target_probability": 0.0542227104306221,
+        "mean_margin": 0.01056535542011261,
+        "tokens": 8192,
+        "route_fidelity": 1.0
+      }
+    },
+    "scarf_d12": {
+      "confirm_scarf_d12.json": {
+        "top1": 0.088134765625,
+        "top5": 0.171875,
+        "top10": 0.212646484375,
+        "nll": 9.98603630065918,
+        "mean_target_probability": 0.010644050315022469,
+        "median_target_probability": 2.9406906833173707e-05,
+        "mean_margin": -4.233206748962402,
+        "tokens": 8192,
+        "route_fidelity": 1.0
+      }
+    },
+    "sblend50_d4": {
+      "confirm_blend_d4.json": {
+        "top1": 0.4873046875,
+        "top5": 0.63916015625,
+        "top10": 0.6790771484375,
+        "nll": 4.924873352050781,
+        "mean_target_probability": 0.2116084098815918,
+        "median_target_probability": 0.012306833639740944,
+        "mean_margin": -0.11708252131938934,
+        "tokens": 8192,
+        "route_fidelity": 1.0
+      }
+    }
+  },
+  "algorithm_sha256": "2c99d724e48db49a39b89815de07340c92ba4ea08e0540082378cb17f7e9685c",
+  "prior_sha256": "1d4371f89e137128feb53ee7b93f034b84047a3a4e9d4e66b849b834e174f40c"
+}

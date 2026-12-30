@@ -1,0 +1,11 @@
+{
+  "source": "https://hf-mirror.com/datasets/anpaurehf/openwebexpertselections/resolve/main/openwebtext_200m_idx.npy",
+  "token_start": 100915841,
+  "tokens": 65536,
+  "sha256": "c630217ad017f61f971503283d64604cd32303022a54d54c9e49ba330384cf39",
+  "shape": [
+    65536,
+    24,
+    4
+  ]
+}

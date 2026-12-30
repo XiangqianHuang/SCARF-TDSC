@@ -1,0 +1,22 @@
+{
+  "routing_dataset": "anpaurehf/openwebexpertselections",
+  "commit": "c1cdc53e1e49e886d0a37183f3a48329f954d0ba",
+  "source_file": "openwebtext_200m_idx.npy",
+  "verification": "Independent HTTP range retrieval and SHA-256 recomputation from the pinned commit",
+  "slices": [
+    {
+      "start": 100915841,
+      "tokens": 65536,
+      "bytes": 12582912,
+      "sha256": "c630217ad017f61f971503283d64604cd32303022a54d54c9e49ba330384cf39",
+      "pinned_commit_match": true
+    },
+    {
+      "start": 100981377,
+      "tokens": 131072,
+      "bytes": 25165824,
+      "sha256": "90d67399cfd8186b1e9fad83f15fcbd7a6adc6d47c546efe2c49005b16f89ef6",
+      "pinned_commit_match": true
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "config": {
+    "tokens": 8192,
+    "start": 16384,
+    "batch_size": 8,
+    "out": "results/final2_scarf_c_d4.json",
+    "checkpoint": "/tmp/scarf_inverter_v5.pt",
+    "methods": "scarf",
+    "ds": "4",
+    "save_details": true
+  },
+  "token_start": 100948609,
+  "results": {
+    "clean": {
+      "top1": 0.8592529296875,
+      "top5": 0.9053955078125,
+      "top10": 0.91357421875,
+      "nll": 1.1832962036132812,
+      "mean_target_probability": 0.8057314157485962,
+      "median_target_probability": 0.9982115626335144,
+      "mean_margin": 6.787363052368164,
+      "tokens": 8192
+    },
+    "scarf_d4": {
+      "top1": 0.3668212890625,
+      "top5": 0.5609130859375,
+      "top10": 0.610107421875,
+      "nll": 5.507749080657959,
+      "mean_target_probability": 0.22295910120010376,
+      "median_target_probability": 0.005301985889673233,
+      "mean_margin": -1.7800496816635132,
+      "tokens": 8192,
+      "route_fidelity": 1.0
+    }
+  }
+}

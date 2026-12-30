@@ -1,0 +1,30 @@
+\section{Threat Model and Logical Observation}
+\subsection{MoE Routing and Identity Sets}
+For token state \(x_{p,l}\) at layer \(l\), a top-\(K\) router selects
+\begin{equation}
+R_{p,l}=\operatorname{TopK}_{e\in\{0,\ldots,E-1\}}z_{p,l,e},\qquad |R_{p,l}|=K.
+\end{equation}
+Its numerical output is \(y_{p,l}=\sum_{e\in R_{p,l}}w_{p,l,e}f_{l,e}(x_{p,l})\). Expert execution produces identity-dependent instruction and weight accesses; offloading and expert parallelism also make routing determine data copies and communication~\cite{eliseev2023offloading,du2024sida,fang2025fate}.
+
+For a 32-token block, the evaluated observation is
+\begin{equation}
+\mathcal O=\{O_{p,l}\mid0\le p<32,\;0\le l<L\},\quad O_{p,l}=R_{p,l}\cup D_{p,l},
+\label{eq:observation}
+\end{equation}
+where \(D_{p,l}\cap R_{p,l}=\varnothing\) and \(|D_{p,l}|=d\). Real and decoy identities are untagged, and every set arrives exactly and in sequence. The attacker knows the architecture, expert-to-anchor mapping, defense algorithm, public calibration routes, frozen prior, and public checkpoint. It may fine-tune on disjoint defended public traces, but it cannot read victim activations, router logits, hidden states, expert outputs, or real/decoy labels. Scored routes and text never enter saliency learning or adaptation.
+
+The defender controls a functionally correct runtime but not the model weights. It seeks exactly \(K+d\) distinct observed identities per token and layer without executing decoy expert networks or changing the numerical function. This logical interface isolates sequence inversion from physical feasibility. If \(\mathcal O=g(Y)\) is parsed from a physical trace \(Y\), then \(S\!\rightarrow\!Y\!\rightarrow\!\mathcal O\) implies \(I(S;\mathcal O)\le I(S;Y)\); physical information can exceed set information. The supplement expands this relation and the deployment conditions that a cache, page, or TLB prototype would have to satisfy.
+
+\subsection{Combinatorial Ambiguity}
+Given only \(O_{p,l}\) and knowledge that it contains a real \(K\)-subset, the compatible-route count is
+\begin{equation}
+A(K,d)=\binom{K+d}{K},\qquad \log_2A(K,d).
+\label{eq:ambiguity}
+\end{equation}
+For \(K=4\), four decoys yield 70 candidates (6.13 bits) and twelve yield 1,820 (10.83 bits). For an attacker posterior \(q(R\mid O_{p,l})\), define
+\begin{equation}
+P_{\mathrm{guess}}=\max_{R\subseteq O_{p,l},\,|R|=K}q(R\mid O_{p,l}),
+\quad H_{\infty}=-\log_2P_{\mathrm{guess}}.
+\label{eq:guessing}
+\end{equation}
+The equality \(P_{\mathrm{guess}}=1/A(K,d)\) additionally requires all compatible routes to be equally likely conditional on the observation. MoE routes are nonuniform and correlated across positions and layers, so candidate bits are a combinatorial reference rather than a distribution-level privacy guarantee. Our evaluation therefore measures reconstruction against explicit non-adaptive and defense-aware attackers.

@@ -1,0 +1,22 @@
+[
+  {
+    "d": 1,
+    "invariants": "pass"
+  },
+  {
+    "d": 2,
+    "invariants": "pass"
+  },
+  {
+    "d": 4,
+    "invariants": "pass"
+  },
+  {
+    "d": 8,
+    "invariants": "pass"
+  },
+  {
+    "d": 12,
+    "invariants": "pass"
+  }
+]

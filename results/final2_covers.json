@@ -1,0 +1,91 @@
+{
+  "config": {
+    "tokens": 8192,
+    "start": 16384,
+    "batch_size": 8,
+    "out": "results/final2_covers.json",
+    "checkpoint": "/tmp/scarf_inverter_v5.pt",
+    "methods": "cover_independent,cover,cover_seq",
+    "ds": "4,12",
+    "save_details": true
+  },
+  "token_start": 100948609,
+  "results": {
+    "clean": {
+      "top1": 0.8592529296875,
+      "top5": 0.9053955078125,
+      "top10": 0.91357421875,
+      "nll": 1.1832962036132812,
+      "mean_target_probability": 0.8057314157485962,
+      "median_target_probability": 0.9982115626335144,
+      "mean_margin": 6.787363052368164,
+      "tokens": 8192
+    },
+    "cover_independent_d4": {
+      "top1": 0.4688720703125,
+      "top5": 0.6361083984375,
+      "top10": 0.6805419921875,
+      "nll": 4.543578147888184,
+      "mean_target_probability": 0.2849351763725281,
+      "median_target_probability": 0.022263329476118088,
+      "mean_margin": -0.03770839050412178,
+      "tokens": 8192,
+      "route_fidelity": 1.0
+    },
+    "cover_independent_d12": {
+      "top1": 0.0765380859375,
+      "top5": 0.1588134765625,
+      "top10": 0.1971435546875,
+      "nll": 9.226856231689453,
+      "mean_target_probability": 0.015475437045097351,
+      "median_target_probability": 6.400201527867466e-05,
+      "mean_margin": -4.211008548736572,
+      "tokens": 8192,
+      "route_fidelity": 1.0
+    },
+    "cover_d4": {
+      "top1": 0.40234375,
+      "top5": 0.598876953125,
+      "top10": 0.6463623046875,
+      "nll": 5.095831871032715,
+      "mean_target_probability": 0.23755116760730743,
+      "median_target_probability": 0.009599672630429268,
+      "mean_margin": -1.2250062227249146,
+      "tokens": 8192,
+      "route_fidelity": 1.0
+    },
+    "cover_d12": {
+      "top1": 0.071044921875,
+      "top5": 0.145751953125,
+      "top10": 0.18408203125,
+      "nll": 9.330641746520996,
+      "mean_target_probability": 0.013330738991498947,
+      "median_target_probability": 5.9729609347414225e-05,
+      "mean_margin": -4.352418422698975,
+      "tokens": 8192,
+      "route_fidelity": 1.0
+    },
+    "cover_seq_d4": {
+      "top1": 0.374755859375,
+      "top5": 0.5723876953125,
+      "top10": 0.6302490234375,
+      "nll": 5.335389137268066,
+      "mean_target_probability": 0.2265007197856903,
+      "median_target_probability": 0.006930331699550152,
+      "mean_margin": -1.7103867530822754,
+      "tokens": 8192,
+      "route_fidelity": 1.0
+    },
+    "cover_seq_d12": {
+      "top1": 0.0716552734375,
+      "top5": 0.1466064453125,
+      "top10": 0.1864013671875,
+      "nll": 9.306640625,
+      "mean_target_probability": 0.014351900666952133,
+      "median_target_probability": 5.750131094828248e-05,
+      "mean_margin": -4.399489402770996,
+      "tokens": 8192,
+      "route_fidelity": 1.0
+    }
+  }
+}

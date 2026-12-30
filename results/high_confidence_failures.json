@@ -1,0 +1,82 @@
+[
+  {
+    "index": 654,
+    "sequence": 20,
+    "position": 14,
+    "probability": 0.9042677283287048,
+    "true_token": ",",
+    "predicted_token": ",",
+    "true_id": 11,
+    "context": " process to ensure it is consistent with local and state policies. After that, the department would render a decision for implementation.\n\nThe move is sure to rankle Republicans"
+  },
+  {
+    "index": 3074,
+    "sequence": 96,
+    "position": 2,
+    "probability": 0.9543841481208801,
+    "true_token": " of",
+    "predicted_token": " of",
+    "true_id": 328,
+    "context": " great example of scheme setting players up to do what they do best. Bennett was able to split Meester and Nwaneri because Wright slipped through the other A"
+  },
+  {
+    "index": 3345,
+    "sequence": 104,
+    "position": 17,
+    "probability": 0.953667163848877,
+    "true_token": " the",
+    "predicted_token": " the",
+    "true_id": 290,
+    "context": "On Dialectical Materialism\n\nThe following text was written by Ray Nunes in the late 1980s as part of a study group of people who"
+  },
+  {
+    "index": 3441,
+    "sequence": 107,
+    "position": 17,
+    "probability": 0.9413080215454102,
+    "true_token": ".",
+    "predicted_token": ".",
+    "true_id": 13,
+    "context": " Marxist Philosophy.\n\nDialectical materialism is the philosophy of Marxism-Leninism. Not only is it the sole outlook which gives a scientifically-based understanding of"
+  },
+  {
+    "index": 5507,
+    "sequence": 172,
+    "position": 3,
+    "probability": 0.968084990978241,
+    "true_token": ",",
+    "predicted_token": ",",
+    "true_id": 11,
+    "context": " sensation and thought, or from thought and sensation to things?’ (4)\n\nMotion and Development\n\nOnce Marx and Engels had, by intense intellectual labour, reached the"
+  },
+  {
+    "index": 6424,
+    "sequence": 200,
+    "position": 24,
+    "probability": 0.9612532258033752,
+    "true_token": " the",
+    "predicted_token": " the",
+    "true_id": 290,
+    "context": ") but all forms of change and development, growth and decay. Matter is in constant motion wherever man looks, both in the world and in the cosmos. Within"
+  },
+  {
+    "index": 7183,
+    "sequence": 224,
+    "position": 15,
+    "probability": 0.9780636429786682,
+    "true_token": " of",
+    "predicted_token": " of",
+    "true_id": 328,
+    "context": " known. The development of human knowledge is, in fact, a constant process of transition of things-in-themselves into things-for-us.\n\nAnd indeed this is"
+  },
+  {
+    "index": 7803,
+    "sequence": 243,
+    "position": 27,
+    "probability": 0.9948330521583557,
+    "true_token": " of",
+    "predicted_token": " of",
+    "true_id": 328,
+    "context": " repository of the sensory connections of man with the external world, as a result of which a variety of mental activities takes place. The sum of these activities: sensation"
+  }
+]

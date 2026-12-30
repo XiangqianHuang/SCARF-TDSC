@@ -1,0 +1,27 @@
+{
+  "algorithm": "sha256",
+  "sha256": {
+    "results/adaptive_budget_tabular.tex": "08f91ef8d8058588aba475a9872f58281c0478cead9e313a08e931046f82223d",
+    "results/adaptive_expanded_macros.tex": "34acd4a11550a294fcdd01462b8e8da231b8ffe310d52e11604254dc59ee4982",
+    "results/adaptive_expanded_runs_tabular.tex": "45d5885127bd835ebc6596e609c88be170cd21e4a8c6afa350eb711dee95f488",
+    "results/adaptive_expanded_summary_tabular.tex": "dca8c2e81adccd06373f2310cd4936b97d399768ceaafe3206dc3e6084574d2b",
+    "results/adaptive_rows.tex": "e0b227d6f6088737a575aaa70b7bc6d6764249693325ea63a4340ef603a96966",
+    "results/adaptive_tabular.tex": "860feb795b955f8e505bfad6d88be4b328c6b0d856041c79622c25ebcefce65f",
+    "results/bootstrap_tabular.tex": "cfae65192ed49573aa6bfd41f7469aabf589042ed9508ee88971626d48cd960f",
+    "results/component_tabular.tex": "87445770ea669282f7b358bd6076c27e9be8b34494548302ca393a5e5dfb19d9",
+    "results/failure_d12_tabular.tex": "4cc51f2b5ee06704a5730afb11ef45971cae70eecbe8ddaf3f39b4699d2e3fc1",
+    "results/failure_d4_tabular.tex": "ac5ee385271ad6aa57f52f4e52cb774a1e5fdcc149edf4a48d966999d8a84aa9",
+    "results/failure_rows.tex": "5a88a1566023c8186450d21a9a889f3bef9399fc8253928f3ee257e86bc334c0",
+    "results/failure_tabular.tex": "1ee0e342469f1ce5b9741c05a4d22a89426b4ccaf6112568d8cd774e1b0cef87",
+    "results/large_ci_tabular.tex": "ee103dff8a65ba8321ee939e509d986e16ce4d849b7eb2347e51fd60c12e30ff",
+    "results/large_full_tabular.tex": "b320721278138385f4216d3b53d023076b80cc30a3cd0f798ba15b3156978c21",
+    "results/large_macros.tex": "c603c4895be94e57b659c82f9ec3c0eebcc572e5760f4aced5d64c07e5c1e9c8",
+    "results/large_main_tabular.tex": "0774275315a7fd7f6303bcbe8ddd198754bbe89e192bf2f4d317bdaf553ae140",
+    "results/large_mechanism_tabular.tex": "07d1fea62cc6869eff92df1a57606649ec6e26e9298e22af93c3caca25f420fc",
+    "results/large_paired_tabular.tex": "c92895f8b060d4e095c35c4dbd1b4f7a854670b44a2bb6a7a74e81641d330956",
+    "results/large_tail_tabular.tex": "07b48dfe6cab61d7ee25bcf04fa38f6595901383b7e35e4705ea7ee4d23da34b",
+    "results/macros.tex": "ea37e1fd1101429586dc1bb786267bfb011eeb5a25e8d0a59d0af4a3c61619da",
+    "results/main_rows.tex": "ddf393ed35356d22ffa86520a0da1b2079316b352c9c70949148338207ade9b9",
+    "results/main_tabular.tex": "619022f8ed321ff391e44f2cb4199bc5ebc533219c2eef2efb431c734d270bb7"
+  }
+}

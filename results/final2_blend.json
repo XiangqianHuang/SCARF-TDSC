@@ -1,0 +1,47 @@
+{
+  "config": {
+    "tokens": 8192,
+    "start": 16384,
+    "batch_size": 8,
+    "out": "results/final2_blend.json",
+    "checkpoint": "/tmp/scarf_inverter_v5.pt",
+    "methods": "sblend50",
+    "ds": "4,12",
+    "save_details": true
+  },
+  "token_start": 100948609,
+  "results": {
+    "clean": {
+      "top1": 0.8592529296875,
+      "top5": 0.9053955078125,
+      "top10": 0.91357421875,
+      "nll": 1.1832962036132812,
+      "mean_target_probability": 0.8057314157485962,
+      "median_target_probability": 0.9982115626335144,
+      "mean_margin": 6.787363052368164,
+      "tokens": 8192
+    },
+    "sblend50_d4": {
+      "top1": 0.380859375,
+      "top5": 0.53076171875,
+      "top10": 0.5745849609375,
+      "nll": 5.939367771148682,
+      "mean_target_probability": 0.15549783408641815,
+      "median_target_probability": 0.0028066993691027164,
+      "mean_margin": -1.178591012954712,
+      "tokens": 8192,
+      "route_fidelity": 1.0
+    },
+    "sblend50_d12": {
+      "top1": 0.012939453125,
+      "top5": 0.03369140625,
+      "top10": 0.045654296875,
+      "nll": 13.163093566894531,
+      "mean_target_probability": 3.505081622279249e-05,
+      "median_target_probability": 1.7103698155551683e-06,
+      "mean_margin": -4.88337516784668,
+      "tokens": 8192,
+      "route_fidelity": 1.0
+    }
+  }
+}

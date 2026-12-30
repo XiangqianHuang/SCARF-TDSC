@@ -1,0 +1,58 @@
+{
+  "config": {
+    "tokens": 8192,
+    "start": 24576,
+    "batch_size": 8,
+    "out": "results/dev_scarf_sal_low.json",
+    "checkpoint": "/tmp/scarf_inverter_v5.pt",
+    "methods": "scarf_sal",
+    "ds": "1,2,4",
+    "save_details": true
+  },
+  "token_start": 100956801,
+  "results": {
+    "clean": {
+      "top1": 0.8934326171875,
+      "top5": 0.930419921875,
+      "top10": 0.9381103515625,
+      "nll": 0.8444466590881348,
+      "mean_target_probability": 0.8498539924621582,
+      "median_target_probability": 0.9990782141685486,
+      "mean_margin": 7.578638553619385,
+      "tokens": 8192
+    },
+    "scarf_sal_d1": {
+      "top1": 0.82861328125,
+      "top5": 0.899169921875,
+      "top10": 0.9127197265625,
+      "nll": 1.3234710693359375,
+      "mean_target_probability": 0.7452297210693359,
+      "median_target_probability": 0.9884636998176575,
+      "mean_margin": 5.56341552734375,
+      "tokens": 8192,
+      "route_fidelity": 1.0
+    },
+    "scarf_sal_d2": {
+      "top1": 0.6849365234375,
+      "top5": 0.8172607421875,
+      "top10": 0.843017578125,
+      "nll": 2.50715970993042,
+      "mean_target_probability": 0.5423446893692017,
+      "median_target_probability": 0.6868771314620972,
+      "mean_margin": 2.7274389266967773,
+      "tokens": 8192,
+      "route_fidelity": 1.0
+    },
+    "scarf_sal_d4": {
+      "top1": 0.3570556640625,
+      "top5": 0.5545654296875,
+      "top10": 0.6048583984375,
+      "nll": 5.761895179748535,
+      "mean_target_probability": 0.1846379041671753,
+      "median_target_probability": 0.0038993111811578274,
+      "mean_margin": -1.8088059425354004,
+      "tokens": 8192,
+      "route_fidelity": 1.0
+    }
+  }
+}

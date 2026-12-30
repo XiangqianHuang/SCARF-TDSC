@@ -1,0 +1,80 @@
+{
+  "config": {
+    "tokens": 8192,
+    "start": 40960,
+    "batch_size": 8,
+    "out": "results/confirm_scarf2.json",
+    "checkpoint": "/tmp/scarf_inverter_v5.pt",
+    "methods": "scarf2",
+    "ds": "1,2,4,8,12",
+    "save_details": true
+  },
+  "token_start": 100973185,
+  "results": {
+    "clean": {
+      "top1": 0.9375,
+      "top5": 0.960205078125,
+      "top10": 0.9647216796875,
+      "nll": 0.5378068089485168,
+      "mean_target_probability": 0.9013980627059937,
+      "median_target_probability": 0.999754011631012,
+      "mean_margin": 8.890168190002441,
+      "tokens": 8192
+    },
+    "scarf2_d1": {
+      "top1": 0.8392333984375,
+      "top5": 0.9215087890625,
+      "top10": 0.9365234375,
+      "nll": 1.279583215713501,
+      "mean_target_probability": 0.7262251973152161,
+      "median_target_probability": 0.9864564538002014,
+      "mean_margin": 5.776215553283691,
+      "tokens": 8192,
+      "route_fidelity": 1.0
+    },
+    "scarf2_d2": {
+      "top1": 0.6817626953125,
+      "top5": 0.82177734375,
+      "top10": 0.847900390625,
+      "nll": 2.8055317401885986,
+      "mean_target_probability": 0.46718329191207886,
+      "median_target_probability": 0.38527828454971313,
+      "mean_margin": 2.6227240562438965,
+      "tokens": 8192,
+      "route_fidelity": 1.0
+    },
+    "scarf2_d4": {
+      "top1": 0.4415283203125,
+      "top5": 0.6527099609375,
+      "top10": 0.7025146484375,
+      "nll": 4.814557075500488,
+      "mean_target_probability": 0.24329334497451782,
+      "median_target_probability": 0.015024865046143532,
+      "mean_margin": -0.7310807704925537,
+      "tokens": 8192,
+      "route_fidelity": 1.0
+    },
+    "scarf2_d8": {
+      "top1": 0.112060546875,
+      "top5": 0.2744140625,
+      "top10": 0.3402099609375,
+      "nll": 9.182708740234375,
+      "mean_target_probability": 0.011950749903917313,
+      "median_target_probability": 7.352064130827785e-05,
+      "mean_margin": -3.515617847442627,
+      "tokens": 8192,
+      "route_fidelity": 1.0
+    },
+    "scarf2_d12": {
+      "top1": 0.013427734375,
+      "top5": 0.0401611328125,
+      "top10": 0.0579833984375,
+      "nll": 12.954310417175293,
+      "mean_target_probability": 4.537213681032881e-05,
+      "median_target_probability": 2.0534403120109346e-06,
+      "mean_margin": -4.847945213317871,
+      "tokens": 8192,
+      "route_fidelity": 1.0
+    }
+  }
+}

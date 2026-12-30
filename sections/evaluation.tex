@@ -1,0 +1,84 @@
+\section{Evaluation}
+\label{sec:evaluation}
+\subsection{Experimental Setup}
+We evaluate real GPT-OSS-20B routes from the public 200M-record OpenWebExpertSelections collection~\cite{nuriyev2026expert}. Each token has four selected experts at each of 24 layers, with 32 experts per layer~\cite{openai2025gptoss}. The primary audit uses 32,768 tokens in 1,024 complete 32-token blocks, dispersed by selecting one block from every four consecutive blocks in a non-overlapping 131,072-token interval from 126 source documents. The defense and analysis plan were frozen before evaluation. A separate 8,192-token confirmation interval remains a historical reproduction and the adaptive robustness interval; the two are never pooled. Exact split chronology and dataset revisions appear in the supplement.
+
+The non-adaptive attacker is the published V5 encoder-only sequence inverter. The adaptive study fine-tunes its routing encoder and Transformer blocks on disjoint defended public traces while freezing the vocabulary projection. Seven additive methods are compared at \(d\in\{1,2,4,8,12,16,20\}\): uniform, popularity, an equal saliency--popularity blend, sequence cover, SCARF, negative saliency, and layer-shuffled saliency. All receive identical routes, labels, calibration data, attacker, and inference budget. Top-1 is the primary endpoint; NLL and multiclass Brier score measure probability reconstruction, while block recovery and confidence tails expose residual sequence leakage. Lower top-1 and target probability, and higher NLL and Brier, indicate weaker reconstruction.
+
+Six pre-specified token-top-1 contrasts compare SCARF with uniform, popular, and equal blend at \(d=4,12\). We use 5,000 document-clustered paired bootstrap resamples, percentile intervals, two-sided sign-tail \(p\)-values, and Holm correction across the family. Other budgets and controls are exploratory. The supplement contains the attacker architecture, optimization settings, all 49 configurations, and every adaptive run.
+
+\subsection{Main Result: Budget--Leakage Matrix}
+With the published inverter, clean traces permit \LargeCleanTop\% top-1, \LargeCleanNll\ target NLL, and \LargeCleanProb\% mean true-token probability. At four decoys, uniform and popular obtain 61.12\% and 52.38\% top-1, whereas SCARF obtains \LargeScarfDfourTop\%. At twelve decoys, the corresponding values are 11.87\%, 3.27\%, and \LargeScarfDtwelveTop\%. These are attacker-specific token reconstruction rates, not document recovery rates. Fig.~\ref{fig:large-budget} shows that increasing the budget changes method ordering as well as magnitude.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=\textwidth]{figures/large_budget.pdf}
+\Description{Three line plots of token top-1, target NLL, and multiclass Brier score across seven budgets and seven output-preserving methods.}
+\caption{\textbf{Large-audit budget response across 49 defended configurations.} Each point uses the same 32,768 tokens. Lower top-1 and higher NLL or Brier indicate weaker reconstruction. Dotted lines are clean references; shading marks \(d\in\{16,20\}\).}
+\label{fig:large-budget}
+\end{figure*}
+
+\begin{table*}[t]
+\caption{\textbf{Representative rows from the large output-preserving matrix.} Top-1 and \(P(y)\) are percentages. Lower top-1/\(P(y)\) and higher NLL/Brier favor the defense. Bold values mark the unrounded column optimum at each budget; the SCARF method name is bold throughout. The supplement reports all seven budgets and secondary endpoints.}
+\label{tab:large-main}
+\centering\scriptsize
+\input{results/large_main_tabular.tex}
+\end{table*}
+
+Table~\ref{tab:large-main} retains the equal blend as a co-primary comparator and includes sequence cover and both saliency controls. SCARF dominates the displayed probability endpoints at \(d=4\), but equal blend attains lower top-1 and target probability at \(d=12,20\). The complete matrix thus reveals a transition from strong low-budget saliency gains to high-budget saturation rather than a single winner across budgets.
+
+\subsection{Mechanism Controls and Construction Statistics}
+The paired contrasts in Table~\ref{tab:large-paired} locate that transition statistically. Five of six SCARF-minus-baseline differences are negative; at \(d=12\), the SCARF-minus-blend difference is \(+0.0488\) percentage points with an interval crossing zero. Document clustering preserves dependence among blocks from the same source document, and Holm correction covers all six tests.
+
+\begin{table*}[t]
+\caption{\textbf{Pre-specified paired token-top-1 contrasts.} \(\Delta=\mathrm{SCARF}-\mathrm{comparator}\) in percentage points; negative values favor SCARF. Intervals use 5,000 document-clustered paired bootstrap resamples, and Holm \(p\)-values correct across six tests.}
+\label{tab:large-paired}
+\centering\scriptsize
+\input{results/large_paired_tabular.tex}
+\end{table*}
+
+Two controls isolate the role of the derivative ordering. At \(d=1\), negative saliency reaches \LargeNegativeDoneTop\% top-1, below SCARF's \LargeScarfDoneTop\%, showing that an NLL-increasing local derivative need not be the best finite-budget decoy. Layer-shuffled saliency preserves each layer's score marginals but permutes their expert assignment; it reaches \LargeShuffledDoneTop\%, close to clean reconstruction. Expert--layer correspondence therefore carries information that score marginals alone do not.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=\textwidth]{figures/large_mechanism.pdf}
+\Description{Two trajectory plots showing public real-expert frequency versus decoy identity entropy, and unique decoy experts versus modal decoy-set fraction.}
+\caption{\textbf{Decoy-construction mechanism map at \(d=4,12,20\).} Marker area increases with budget and arrows point toward \(d=20\). Left: public real-expert frequency and decoy identity entropy measure different properties. Right: larger budgets need not eliminate repeated decoy sets.}
+\label{fig:large-mechanism}
+\end{figure*}
+
+Fig.~\ref{fig:large-mechanism} connects these outcomes to construction statistics. Popular decoys match public marginals but need not maximize identity diversity. Pure saliency can saturate into repeated high-ranked prefixes, while the blend changes both public-frequency composition and realized-set concentration. These label-free diagnostics offer a mechanism-level explanation for the high-budget blend reversal without redefining SCARF after seeing audit labels.
+
+\subsection{Defense-Aware Adaptation and Residual Leakage}
+The adaptive study contains 33 separately trained attackers: 27 sixty-step runs over three budgets and three seeds, plus six 120-step sensitivity runs. Every run starts from the same public checkpoint and evaluates before and after on identical observations. Top-1 increases in \AdaptIncreasedRunCount\ of 33 runs. Fig.~\ref{fig:adaptive-expanded} makes both the individual reversals and seed variability visible.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=\textwidth]{figures/tdsc_adaptive.pdf}
+\Description{Adaptive reconstruction before and after fine-tuning for all 33 runs, three-seed mean outcomes, and sixty-to-120-step sensitivity.}
+\caption{\textbf{Defense-aware adaptation across all 33 runs.} (a) Each line joins the published-attacker and adapted endpoint for one run; color denotes defense and marker shape denotes budget. (b) Points show every 60-step seed and lines show three-seed means. (c) Connected pairs compare complete 60- and 120-step schedules at seed 7,300. The vocabulary projection is frozen throughout.}
+\label{fig:adaptive-expanded}
+\end{figure*}
+
+\begin{table*}[t]
+\caption{\textbf{Sixty-step defense-aware adaptation across three seeds.} Entries show published-attacker top-1 and adapted mean, sample standard deviation, and range. Adapted NLL and \(P(y)\) are seed means. Lower top-1/\(P(y)\) and higher NLL favor the defense; bold marks the best seed mean at each budget. All individual runs appear in the supplement.}
+\label{tab:adaptive-expanded}
+\centering\scriptsize
+\input{results/adaptive_expanded_summary_tabular.tex}
+\end{table*}
+
+At \(d=4\), mean adapted top-1 is \AdaptUniformDfourMean\% for uniform, \AdaptPopularDfourMean\% for popular, and \AdaptScarfDfourMean\% for SCARF; at \(d=12\), the values are \AdaptUniformDtwelveMean\%, \AdaptPopularDtwelveMean\%, and \AdaptScarfDtwelveMean\%. SCARF has the lowest mean adapted top-1 at \AdaptScarfBestMeanCount\ of three budgets, although it has the highest mean adapted NLL at \(d=4\). The static prior's published-attacker advantage therefore does not survive defense-aware fine-tuning at these budgets. The 120-step comparisons also vary by method: uniform's top-1 decreases slightly at both budgets, whereas SCARF rises by \AdaptStepsScarfDfourDelta\ and \AdaptStepsScarfDtwelveDelta\ percentage points at \(d=4,12\). Because decay horizon and batch sequence change with total steps, these are comparisons of complete schedules.
+
+Residual leakage remains structured even where token averages are small. SCARF has \LargeScarfDfourExactBlock\%, \LargeScarfDtwelveExactBlock\%, and \LargeScarfDtwentyExactBlock\% exact 32-token recovery at \(d=4,12,20\), respectively; high-confidence-token fractions are \LargeScarfDfourTail\%, \LargeScarfDtwelveTail\%, and \LargeScarfDtwentyTail\%. Fig.~\ref{fig:residual} further stratifies the historical interval by public-calibration frequency and position. At \(d=4\), reconstruction is 15.76\% for unseen tokens but 39.20\% for tokens seen one to three times, so corpus frequency alone does not order residual risk.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\columnwidth]{figures/residual_heatmap.pdf}
+\Description{Two bubble matrices of residual reconstruction accuracy by token frequency and block position for SCARF at four and twelve decoys.}
+\caption{\textbf{Residual reconstruction by frequency and position.} Cells report top-1 for four public-calibration-frequency strata and eight groups of four token positions. Color encodes accuracy and bubble area encodes stratum size.}
+\label{fig:residual}
+\end{figure}
+
+Finally, a configuration with \(d\) decoys performs \(Ld\) anchor reads per token. With non-overlapped anchor cost \(\tau_a\), scheduling cost \(\tau_s(d)\), and undefended latency \(T_0\),
+\begin{equation}
+T_{\mathrm{SCARF}}=T_0+Ld\,\tau_a+\tau_s(d),\qquad
+\rho=\frac{Ld\,\tau_a+\tau_s(d)}{T_0}.
+\label{eq:cost}
+\end{equation}
+The supplement gives operation counts and sensitivity contours over hypothetical costs; measured serving overhead requires a deployment prototype.

@@ -1,0 +1,91 @@
+{
+  "config": {
+    "tokens": 8192,
+    "start": 40960,
+    "batch_size": 8,
+    "out": "results/confirm_uniform_popular.json",
+    "checkpoint": "/tmp/scarf_inverter_v5.pt",
+    "methods": "uniform,popular",
+    "ds": "1,2,4,8,12",
+    "save_details": true
+  },
+  "token_start": 100973185,
+  "results": {
+    "clean": {
+      "top1": 0.9375,
+      "top5": 0.960205078125,
+      "top10": 0.9647216796875,
+      "nll": 0.5378068089485168,
+      "mean_target_probability": 0.9013980627059937,
+      "median_target_probability": 0.999754011631012,
+      "mean_margin": 8.890168190002441,
+      "tokens": 8192
+    },
+    "uniform_d1": {
+      "top1": 0.8955078125,
+      "top5": 0.9488525390625,
+      "top10": 0.9537353515625,
+      "nll": 0.816448450088501,
+      "mean_target_probability": 0.8219202756881714,
+      "median_target_probability": 0.9972200989723206,
+      "mean_margin": 6.995911121368408,
+      "tokens": 8192,
+      "route_fidelity": 1.0
+    },
+    "uniform_d2": {
+      "top1": 0.823486328125,
+      "top5": 0.91796875,
+      "top10": 0.9306640625,
+      "nll": 1.3609269857406616,
+      "mean_target_probability": 0.6966475248336792,
+      "median_target_probability": 0.9645586013793945,
+      "mean_margin": 5.047970294952393,
+      "tokens": 8192,
+      "route_fidelity": 1.0
+    },
+    "uniform_d4": {
+      "top1": 0.6439208984375,
+      "top5": 0.802490234375,
+      "top10": 0.839111328125,
+      "nll": 2.836430072784424,
+      "mean_target_probability": 0.43548744916915894,
+      "median_target_probability": 0.2783318758010864,
+      "mean_margin": 1.9926629066467285,
+      "tokens": 8192,
+      "route_fidelity": 1.0
+    },
+    "uniform_d8": {
+      "top1": 0.3045654296875,
+      "top5": 0.48486328125,
+      "top10": 0.54248046875,
+      "nll": 6.068452835083008,
+      "mean_target_probability": 0.11258064210414886,
+      "median_target_probability": 0.0020347919780761003,
+      "mean_margin": -1.6283385753631592,
+      "tokens": 8192,
+      "route_fidelity": 1.0
+    },
+    "uniform_d12": {
+      "top1": 0.1295166015625,
+      "top5": 0.2508544921875,
+      "top10": 0.3016357421875,
+      "nll": 8.223508834838867,
+      "mean_target_probability": 0.029892295598983765,
+      "median_target_probability": 0.00018387017189525068,
+      "mean_margin": -3.405590534210205,
+      "tokens": 8192,
+      "route_fidelity": 1.0
+    },
+    "popular_d1": {
+      "top1": 0.905517578125,
+      "top5": 0.9493408203125,
+      "top10": 0.954345703125,
+      "nll": 0.7458139657974243,
+      "mean_target_probability": 0.8483227491378784,
+      "median_target_probability": 0.9992811679840088,
+      "mean_margin": 7.816191673278809,
+      "tokens": 8192,
+      "route_fidelity": 1.0
+    }
+  }
+}

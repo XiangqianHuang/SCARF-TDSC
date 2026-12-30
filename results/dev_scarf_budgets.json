@@ -1,0 +1,58 @@
+{
+  "config": {
+    "tokens": 8192,
+    "start": 24576,
+    "batch_size": 8,
+    "out": "results/dev_scarf_budgets.json",
+    "checkpoint": "/tmp/scarf_inverter_v5.pt",
+    "methods": "scarf",
+    "ds": "1,2,8",
+    "save_details": true
+  },
+  "token_start": 100956801,
+  "results": {
+    "clean": {
+      "top1": 0.8934326171875,
+      "top5": 0.930419921875,
+      "top10": 0.9381103515625,
+      "nll": 0.8444466590881348,
+      "mean_target_probability": 0.8498539924621582,
+      "median_target_probability": 0.9990782141685486,
+      "mean_margin": 7.578638553619385,
+      "tokens": 8192
+    },
+    "scarf_d1": {
+      "top1": 0.8194580078125,
+      "top5": 0.895263671875,
+      "top10": 0.9085693359375,
+      "nll": 1.3952999114990234,
+      "mean_target_probability": 0.7319554090499878,
+      "median_target_probability": 0.9861921072006226,
+      "mean_margin": 5.398275375366211,
+      "tokens": 8192,
+      "route_fidelity": 1.0
+    },
+    "scarf_d2": {
+      "top1": 0.6807861328125,
+      "top5": 0.815185546875,
+      "top10": 0.83984375,
+      "nll": 2.4820375442504883,
+      "mean_target_probability": 0.5527695417404175,
+      "median_target_probability": 0.735580325126648,
+      "mean_margin": 2.787614345550537,
+      "tokens": 8192,
+      "route_fidelity": 1.0
+    },
+    "scarf_d8": {
+      "top1": 0.168701171875,
+      "top5": 0.2972412109375,
+      "top10": 0.34814453125,
+      "nll": 8.160314559936523,
+      "mean_target_probability": 0.048903901129961014,
+      "median_target_probability": 0.00015969068044796586,
+      "mean_margin": -3.581965446472168,
+      "tokens": 8192,
+      "route_fidelity": 1.0
+    }
+  }
+}

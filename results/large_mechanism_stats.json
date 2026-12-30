@@ -1,0 +1,170 @@
+[
+  {
+    "method": "uniform",
+    "budget": 4,
+    "mean_calibration_real_frequency_of_decoys": 0.01921103882583945,
+    "normalized_decoy_identity_entropy": 0.9871160971452083,
+    "unique_decoy_experts_per_layer": 32.0,
+    "modal_decoy_set_fraction": 0.000247955322265625
+  },
+  {
+    "method": "popular",
+    "budget": 4,
+    "mean_calibration_real_frequency_of_decoys": 0.08626035996712744,
+    "normalized_decoy_identity_entropy": 0.5376318052590515,
+    "unique_decoy_experts_per_layer": 8.0,
+    "modal_decoy_set_fraction": 0.22799046834309897
+  },
+  {
+    "method": "sblend50",
+    "budget": 4,
+    "mean_calibration_real_frequency_of_decoys": 0.05174761574501948,
+    "normalized_decoy_identity_entropy": 0.5092991815185949,
+    "unique_decoy_experts_per_layer": 7.958333333333333,
+    "modal_decoy_set_fraction": 0.37555185953776044
+  },
+  {
+    "method": "scarf3",
+    "budget": 4,
+    "mean_calibration_real_frequency_of_decoys": 0.02369583446610098,
+    "normalized_decoy_identity_entropy": 0.4708324627942879,
+    "unique_decoy_experts_per_layer": 7.5,
+    "modal_decoy_set_fraction": 0.597802480061849
+  },
+  {
+    "method": "cover_seq_min",
+    "budget": 4,
+    "mean_calibration_real_frequency_of_decoys": 0.04783141572746293,
+    "normalized_decoy_identity_entropy": 0.9502778489474499,
+    "unique_decoy_experts_per_layer": 32.0,
+    "modal_decoy_set_fraction": 0.004407246907552083
+  },
+  {
+    "method": "saliency_negative",
+    "budget": 4,
+    "mean_calibration_real_frequency_of_decoys": 0.025521674596044857,
+    "normalized_decoy_identity_entropy": 0.4573478153816657,
+    "unique_decoy_experts_per_layer": 7.458333333333333,
+    "modal_decoy_set_fraction": 0.6602020263671875
+  },
+  {
+    "method": "saliency_layer_shuffle",
+    "budget": 4,
+    "mean_calibration_real_frequency_of_decoys": 0.021120348067294497,
+    "normalized_decoy_identity_entropy": 0.46282446145959155,
+    "unique_decoy_experts_per_layer": 7.375,
+    "modal_decoy_set_fraction": 0.6174964904785156
+  },
+  {
+    "method": "uniform",
+    "budget": 12,
+    "mean_calibration_real_frequency_of_decoys": 0.01919997263111226,
+    "normalized_decoy_identity_entropy": 0.9871375477954523,
+    "unique_decoy_experts_per_layer": 32.0,
+    "modal_decoy_set_fraction": 6.103515625e-05
+  },
+  {
+    "method": "popular",
+    "budget": 12,
+    "mean_calibration_real_frequency_of_decoys": 0.04128951142936583,
+    "normalized_decoy_identity_entropy": 0.7742042758640943,
+    "unique_decoy_experts_per_layer": 16.0,
+    "modal_decoy_set_fraction": 0.131500244140625
+  },
+  {
+    "method": "sblend50",
+    "budget": 12,
+    "mean_calibration_real_frequency_of_decoys": 0.03541292234310984,
+    "normalized_decoy_identity_entropy": 0.7719803408793634,
+    "unique_decoy_experts_per_layer": 16.0,
+    "modal_decoy_set_fraction": 0.14487075805664062
+  },
+  {
+    "method": "scarf3",
+    "budget": 12,
+    "mean_calibration_real_frequency_of_decoys": 0.02009497631418829,
+    "normalized_decoy_identity_entropy": 0.7607039309640173,
+    "unique_decoy_experts_per_layer": 15.958333333333334,
+    "modal_decoy_set_fraction": 0.2940203348795573
+  },
+  {
+    "method": "cover_seq_min",
+    "budget": 12,
+    "mean_calibration_real_frequency_of_decoys": 0.025538963338476606,
+    "normalized_decoy_identity_entropy": 0.9907891857851855,
+    "unique_decoy_experts_per_layer": 32.0,
+    "modal_decoy_set_fraction": 6.103515625e-05
+  },
+  {
+    "method": "saliency_negative",
+    "budget": 12,
+    "mean_calibration_real_frequency_of_decoys": 0.019549364791600965,
+    "normalized_decoy_identity_entropy": 0.7528799094530321,
+    "unique_decoy_experts_per_layer": 15.916666666666666,
+    "modal_decoy_set_fraction": 0.3641357421875
+  },
+  {
+    "method": "saliency_layer_shuffle",
+    "budget": 12,
+    "mean_calibration_real_frequency_of_decoys": 0.01971379524911754,
+    "normalized_decoy_identity_entropy": 0.758560774720741,
+    "unique_decoy_experts_per_layer": 16.0,
+    "modal_decoy_set_fraction": 0.2729848225911458
+  },
+  {
+    "method": "uniform",
+    "budget": 20,
+    "mean_calibration_real_frequency_of_decoys": 0.01920872354239691,
+    "normalized_decoy_identity_entropy": 0.9871595698972291,
+    "unique_decoy_experts_per_layer": 32.0,
+    "modal_decoy_set_fraction": 6.103515625e-05
+  },
+  {
+    "method": "popular",
+    "budget": 20,
+    "mean_calibration_real_frequency_of_decoys": 0.02655596668094707,
+    "normalized_decoy_identity_entropy": 0.8999396579813054,
+    "unique_decoy_experts_per_layer": 24.0,
+    "modal_decoy_set_fraction": 0.11904017130533855
+  },
+  {
+    "method": "sblend50",
+    "budget": 20,
+    "mean_calibration_real_frequency_of_decoys": 0.02481941520430458,
+    "normalized_decoy_identity_entropy": 0.899728966327921,
+    "unique_decoy_experts_per_layer": 24.0,
+    "modal_decoy_set_fraction": 0.1226819356282552
+  },
+  {
+    "method": "scarf3",
+    "budget": 20,
+    "mean_calibration_real_frequency_of_decoys": 0.017790916867670602,
+    "normalized_decoy_identity_entropy": 0.8968375918625551,
+    "unique_decoy_experts_per_layer": 24.0,
+    "modal_decoy_set_fraction": 0.17061869303385416
+  },
+  {
+    "method": "cover_seq_min",
+    "budget": 20,
+    "mean_calibration_real_frequency_of_decoys": 0.021108363372817015,
+    "normalized_decoy_identity_entropy": 0.9891353360194479,
+    "unique_decoy_experts_per_layer": 32.0,
+    "modal_decoy_set_fraction": 6.230672200520833e-05
+  },
+  {
+    "method": "saliency_negative",
+    "budget": 20,
+    "mean_calibration_real_frequency_of_decoys": 0.018598931479694634,
+    "normalized_decoy_identity_entropy": 0.8949304211595109,
+    "unique_decoy_experts_per_layer": 24.0,
+    "modal_decoy_set_fraction": 0.1754887898763021
+  },
+  {
+    "method": "saliency_layer_shuffle",
+    "budget": 20,
+    "mean_calibration_real_frequency_of_decoys": 0.019812509500964855,
+    "normalized_decoy_identity_entropy": 0.8972146349071471,
+    "unique_decoy_experts_per_layer": 24.0,
+    "modal_decoy_set_fraction": 0.14392979939778647
+  }
+]

@@ -1,0 +1,68 @@
+{
+  "status": "frozen_before_large_audit_execution",
+  "date": "2026-12-01",
+  "purpose": "Independent larger and more document-diverse audit of the frozen mechanisms; not a development or tuning interval.",
+  "source_data": {
+    "route_start": 100981377,
+    "route_tokens": 131072,
+    "route_raw_sha256": "90d67399cfd8186b1e9fad83f15fcbd7a6adc6d47c546efe2c49005b16f89ef6",
+    "label_sha256": "d5944a780c8e5425da28dbcf54ed493f4c43366db47d1588e05ccfee9e4f11aa",
+    "document_ids_sha256": "0f5c8df5664f2656e303416a396fd6a2d95ff4931938c8ed848f45adc93aa550",
+    "source_documents": 126,
+    "original_65536_labels_reproduced_exactly": true
+  },
+  "selection": {
+    "source_blocks": 4096,
+    "block_length": 32,
+    "groups": 1024,
+    "blocks_per_group": 4,
+    "selection_seed": 20261201,
+    "rule": "NumPy default_rng(20261201); draw one integer in [0,4) independently for each consecutive four-block group; sort by source block order.",
+    "scored_blocks": 1024,
+    "scored_tokens": 32768,
+    "unscored_blocks_remain_reserved": true
+  },
+  "attacker": {
+    "checkpoint_sha256": "cdd543a72c69c4fb09af82551627dca7ef79a1d750e257e972b731c27cc5c9ef",
+    "type": "published non-adaptive encoder-only inverter",
+    "evaluation_seed_rule": "NumPy default_rng(17000+d)"
+  },
+  "methods": [
+    "uniform",
+    "popular",
+    "sblend50",
+    "scarf3",
+    "cover_seq_min",
+    "saliency_negative",
+    "saliency_layer_shuffle"
+  ],
+  "budgets": [1, 2, 4, 8, 12, 16, 20],
+  "configuration_count": 49,
+  "primary_endpoint": "token recovery top-1; lower favors the defense",
+  "primary_comparisons": "SCARF versus uniform, popular, and sblend50 at d=4 and d=12 (six paired contrasts).",
+  "secondary_endpoints": [
+    "top-5",
+    "top-10",
+    "NLL",
+    "mean target probability",
+    "multiclass Brier score",
+    "32-token block exact recovery",
+    "fraction of blocks with at least 80 percent top-1 recovery",
+    "fraction of tokens with target probability above 0.9",
+    "ten-bin top-1 expected calibration error"
+  ],
+  "statistics": {
+    "unit": "source document",
+    "resamples": 5000,
+    "seed": 20261202,
+    "interval": "95 percent paired document-cluster bootstrap percentile interval",
+    "multiplicity": "Holm correction over the six primary contrasts",
+    "other_comparisons": "exploratory; no confirmatory ranking claim"
+  },
+  "constraints": [
+    "No mechanism, saliency prior, budget, metric, or checkpoint changes after seeing audit predictions.",
+    "The original 8192-token confirmation remains a separate historical replication.",
+    "This remains one MoE model, one corpus family, and one published attacker; it is not cross-model or physical-channel validation.",
+    "All observed reversals and metric disagreements will be reported."
+  ]
+}

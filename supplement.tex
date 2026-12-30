@@ -1,0 +1,328 @@
+\RequirePackage[T1]{fontenc}
+\renewcommand{\encodingdefault}{T1}
+\documentclass[10pt,journal,twocolumn]{IEEEtran}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{mathtools}
+\usepackage{mathptmx}
+\usepackage{courier}
+\renewcommand{\bfdefault}{b}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{algorithm}
+\usepackage{algorithmic}
+\usepackage{enumitem}
+\usepackage{seqsplit}
+\usepackage{microtype}
+\usepackage{float}
+\setlength{\emergencystretch}{2em}
+\newcommand{\Description}[1]{}
+\newcommand{\method}{\textbf{SCARF}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thesection}{S\arabic{section}}
+\input{results/macros.tex}
+\input{results/large_macros.tex}
+\input{results/adaptive_expanded_macros.tex}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue,bookmarks=true,unicode=true]{hyperref}
+\hypersetup{pdftitle={Supplementary Material for Attack-Aware Obfuscation of MoE Routing Telemetry},pdfauthor={Xiangqian Huang}}
+
+\begin{document}
+\raggedbottom
+\title{Supplementary Material for\\Attack-Aware Obfuscation of Mixture-of-Experts Routing Telemetry With Exact Output Preservation}
+\author{Xiangqian Huang\thanks{Xiangqian Huang is with Zhejiang Yuexiu University of Foreign Languages, Shaoxing, China (e-mail: 2332671@stu.zyufl.edu.cn).}}
+\markboth{IEEE Transactions on Dependable and Secure Computing}{Supplementary Material for SCARF}
+\maketitle
+
+\section{Relation to Physical Observations}
+Let \(S\) be secret text, \(Y\) a physical trace, and \(g(Y)\) the identity-set sequence produced by a parser. When the evaluated observation satisfies \(\mathcal O=g(Y)\), including deterministic parsing or independent parser noise, the Markov relation \(S\rightarrow Y\rightarrow\mathcal O\) and the data-processing inequality give
+\begin{equation}
+I(S;\mathcal O)\le I(S;Y).
+\end{equation}
+A physical trace may additionally contain timing, burst-length, address, or resource information. No reverse inequality follows. If the complete evaluated set is only an idealization of what a parser recovers, this exact Markov relation need not hold and no universal strength ordering is available.
+
+For a hypothetical page- or TLB-based identity observer, a runtime could profile one stable 4~KiB weight page per expert as a public anchor. A real activation executes normally; a decoy issues one compiler-visible 64-bit anchor read whose value never connects to model state. This mapping does not reproduce the full expert footprint. Table~\ref{tab:physical-gap} lists the additional conditions required for a physical prototype.
+
+\begin{table}[t]
+\caption{\textbf{Conditions required to move from the evaluated logical interface to a physical-channel prototype.}}
+\label{tab:physical-gap}
+\scriptsize
+\begin{tabularx}{\columnwidth}{@{}p{0.22\columnwidth}XX@{}}
+\toprule
+Observation & Required condition & Current anchor status \\
+\midrule
+Address trace & Match weight-page sets and ordering & One page cannot match a full expert \\
+Burst and bandwidth & Match transfer volume and parallelism & One-line read is not volume matched \\
+Timing and prefetch & Match latency and prefetch effects & Unmeasured and likely distinguishable \\
+Cache and TLB state & Match occupancy and translation effects & Channel-specific anchors needed \\
+Batching and repetition & Prevent deduplication and filtering & Requires runtime isolation \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Attacker Architecture and Training Configuration}
+The public V5 encoder-only inverter maps each layer's observed experts to a 32-dimensional multi-hot vector. A per-layer two-layer MLP with hidden and projection widths 64 produces route features; 24 layers are concatenated and projected to width 768. Six non-causal Transformer blocks use 12 heads and feed-forward width 2,048, with 32 positional embeddings. The vocabulary projection has 200,019 entries and logit soft cap 30. The checkpoint contains 187,901,400 parameters and was trained for 25,000 steps on approximately 100.9M tokens. Its variable-width input encoder supports clean, additive, and replacement traces with the same architecture.
+
+Saliency calibration differentiates full-vocabulary cross-entropy through the multi-hot representation with frozen model parameters. It uses 4,096 public tokens, batch size four, and 32 complete sequences per derivative accumulation; real expert positions are masked out of the average. No derivative is computed at deployment. The resulting score matrix, public counts, configuration, and checkpoint hash are included.
+
+For logits \(f_\theta(\mathcal O)_{p,v}\), softmax \(P_\theta\), and aligned label \(y_p\), the reported endpoints are
+\begin{align}
+\operatorname{Top-}r&=\frac1T\sum_p\mathbf1[y_p\in\operatorname{TopR}(f_\theta(\mathcal O)_p,r)],\\
+\operatorname{NLL}&=-\frac1T\sum_p\log P_\theta(y_p\mid\mathcal O),\\
+\operatorname{Brier}&=\frac1T\sum_p\sum_v(P_\theta(v\mid\mathcal O)-\mathbf1[v=y_p])^2.
+\end{align}
+Secondary endpoints are mean and median target probability, exact 32-token recovery, the fraction of blocks with at least 80\% token recovery, the fraction with target probability above 0.9, and 10-bin top-label ECE. Raw per-token arrays, top-10 lists, and target-minus-alternative margins support independent recomputation. Evaluation uses inference-mode CPU PyTorch 2.8.0, not a serving-latency implementation.
+
+\section{Data provenance and split integrity}
+Table~\ref{tab:provenance} fixes the public artifacts. The route array has a 128-byte NumPy header; range retrieval begins at byte \(128+100{,}915{,}841\times24\times4\times2\). The first raw route-byte hash covers the subsequent 65,536 records. Labels are independently regenerated from the pinned OpenWebText stream using document offset 95,588 and within-document token offset 1,824. The public attack training state and local route slice meet at token 100,915,841. The large-audit retriever first replays and exactly verifies all original 65,536 labels, then regenerates the next 131,072 labels and document identifiers. Its route interval begins immediately after the original slice and shares no token with calibration, development, or historical confirmation. Independent range retrieval from the pinned routing commit reproduces both raw-byte route hashes exactly; \texttt{results/pinned\_route\_verification.json} records this source-level check.
+
+\begin{table}[H]
+\caption{\textbf{Public data, model, and final split provenance.} Dataset locators are reproducibility metadata, not bibliography entries.}
+\label{tab:provenance}
+\scriptsize
+\begin{tabularx}{\columnwidth}{@{}p{0.25\columnwidth}X@{}}
+\toprule
+Item & Exact value \\
+\midrule
+Routing dataset & \texttt{anpaurehf/openwebexpertselections}, commit \texttt{\seqsplit{c1cdc53e1e49e886d0a37183f3a48329f954d0ba}} \\
+Text dataset & \texttt{vietgpt/openwebtext\_en}, revision \texttt{\seqsplit{2c684932f00d2f597d6f03bff34e26d1f8818079}} \\
+Source route array & \texttt{openwebtext\_200m\_idx.npy}; \texttt{uint16}; shape \(200{,}000{,}000\times24\times4\) \\
+Public attack endpoint & Step 25,000; 100,915,841 tokens; document 95,588; token offset 1,824 \\
+Local route interval & Source [100,915,841,100,981,377); 65,536 tokens \\
+Public calibration & Local [0,16,384); saliency [0,4,096); adaptation [0,8,192); none scored \\
+Final confirmation & Local [32,768,40,960); source [100,948,609,100,956,801); 8,192 tokens = 256 blocks \\
+First development & Local [40,960,49,152); 8,192 tokens \\
+Historical predecessor score & Local [49,152,57,344); development only \\
+Second development audit & Local [57,344,65,536); 8,192 tokens \\
+Large-audit source & Source [100,981,377,101,112,449); 131,072 tokens; 4,096 blocks; 126 source documents \\
+Large-audit selection & One block per consecutive four-block group; seed 20,261,201; 1,024 blocks and 32,768 scored tokens \\
+Large route raw-byte SHA-256 & \texttt{\seqsplit{90d67399cfd8186b1e9fad83f15fcbd7a6adc6d47c546efe2c49005b16f89ef6}} \\
+Large label SHA-256 & \texttt{\seqsplit{d5944a780c8e5425da28dbcf54ed493f4c43366db47d1588e05ccfee9e4f11aa}} \\
+Large document-ID SHA-256 & \texttt{\seqsplit{0f5c8df5664f2656e303416a396fd6a2d95ff4931938c8ed848f45adc93aa550}} \\
+Selected-block SHA-256 & \texttt{\seqsplit{08146382b515f8b1b24058999f4e65a45d87218aa6f21d7cfeaeabe36f336bec}} \\
+Route raw-byte SHA-256 & \texttt{\seqsplit{c630217ad017f61f971503283d64604cd32303022a54d54c9e49ba330384cf39}} \\
+Local route SHA-256 & \texttt{\seqsplit{3a67634745cb76bf97989fe84af1253892ea9b40f4683ce3723800440f920f51}} \\
+Local label SHA-256 & \texttt{\seqsplit{d6bf2867d198dd6775658d280a19e28b45993fc59b39e90c371adf035cbe8389}} \\
+Public inverter SHA-256 & \texttt{\seqsplit{cdd543a72c69c4fb09af82551627dca7ef79a1d750e257e972b731c27cc5c9ef}} \\
+Public inverter size & 751,634,553 bytes; 187,901,400 parameters; vocabulary 200,019 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The final local interval [32,768,40,960) was not used as a scored interval in earlier scripts or results. Legacy command arguments \texttt{--start 32768} are offsets after the 16,384-token calibration prefix and therefore select local 49,152, not local 32,768. The final command uses \texttt{--start 16384}, which selects local 32,768 after the same internal offset. This distinction prevents an accidental split alias.
+
+\section{Development history and frozen mechanism}
+The revision used two explicit development stages. First, local [40,960,49,152) compared coherent covers, popular saturation, saliency, and saliency--popularity blends. A budget-switched hybrid was frozen and evaluated on local [57,344,65,536). That audit revealed that the saliency-only component was stronger on primary top-1: 23.40\% versus 44.15\% at \(d=4\), and 0.84\% versus 1.34\% at \(d=12\). The hybrid interval therefore became development data rather than final confirmation.
+
+We then froze the saliency-only rule at every budget and selected the previously unscored local [32,768,40,960) interval. No SCARF mechanism parameter changed after that freeze. Final SCARF obtains 21.13\% and 2.12\% top-1 at the representative budgets. The increase at \(d=12\) relative to the development audit is retained rather than hidden. File \texttt{results/selection\_final.json} records the audit outputs, intervals, primary metric, frozen rule, and source/prior hashes; \texttt{results/final2\_*.json} contains only final-confirmation runs.
+
+The confirmation-stage component results nevertheless show that the equal blend is better at \(d=12\). This is not removed or used to redefine SCARF retrospectively. It is reported as a limitation of pure saliency and as a candidate for preregistered evaluation on new data.
+
+\section{Construction invariants and complexity}
+For each token and layer, SCARF maintains \(R_{p,l}\subseteq O_{p,l}\), \(R_{p,l}\cap D_{p,l}=\varnothing\), and \(|D_{p,l}|=d\). Programmatic checks cover all 49 large-audit constructions, 32,768 scored tokens per construction, all 24 layers, exact preservation of the four real positions, absence of duplicates, and the exact \(4+d\) set size. Separate synthetic tests cover the original small-case invariants. Because the defended layer still evaluates \(\sum_{e\in R}w_ef_e(x)\), its mathematical output is unchanged. This concerns numerical values, not timing, cache/TLB state, page faults, power, or memory bandwidth.
+
+Offline calibration evaluates the public inverter and its input derivative on 4,096 public tokens. Online selection scans a precomputed per-layer ranking until it finds \(d\) non-real experts; with top-4 routing, at most \(K+d\) ranked entries need examination. Online storage is a \(24\times32\) score table (3~KiB at float32). Anchor work remains \(Ld\) reads per token. Python/NumPy research-generation time is not a production scheduler measurement.
+
+\section{Final component controls}
+Table~\ref{tab:components} compares popular saturation, the equal saliency--popularity blend, the earlier budget-switched hybrid, coherent-only SCARF-C, and final SCARF on identical confirmation traces. The main paper separately reports uniform and all three cover controls. Bold cells are independently computed per metric and budget. At \(d=12\), the equal blend and budget hybrid have the lowest top-1/top-5 and true-token probability; popular has the highest NLL. No single mechanism dominates every column.
+
+\begin{table*}[t]
+\caption{\textbf{Final-confirmation component controls.} Percentages are used except for NLL. Lower top-1/top-5/\(P(y)\) and higher NLL favor the defense.}
+\label{tab:components}
+\centering\scriptsize
+\input{results/component_tabular.tex}
+\end{table*}
+
+\begin{table}[t]
+\caption{\textbf{Top-1 uncertainty from 2,000 paired sequence-bootstrap resamples.} Each resample draws 256 complete 32-token blocks. Intervals describe this corpus and attacker; they are not privacy bounds.}
+\label{tab:bootstrap}
+\centering\scriptsize
+\input{results/bootstrap_tabular.tex}
+\end{table}
+
+\begin{table*}[t]
+\caption{\textbf{Route-changing replacement references.} These rows are excluded from output-preserving rankings. The historical key \texttt{replace\_p1.2} denotes 100\% replacement, not a probability of 1.2.}
+\label{tab:replacement}
+\centering\scriptsize
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Replacement & Top-1 (\%) & Top-5 (\%) & Top-10 (\%) & NLL & Route fidelity \\
+\midrule
+40\% & 28.15 & 42.88 & 48.47 & 6.200 & 0.6002 \\
+100\% & 0.02 & 0.15 & 0.20 & 11.702 & 0.0000 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\section{Dispersed large-audit matrix}
+The file \path{results/large_audit_analysis_plan.json} was frozen before inference on the new interval. It fixes the seven mechanisms, seven budgets, 49 constructions, metric definitions, six primary SCARF--baseline top-1 contrasts, document-clustered bootstrap, and Holm correction. The 1,024 scored blocks are dispersed across the complete 4,096-block source interval rather than taken as one contiguous 32,768-token excerpt. This design reduces local-document concentration but does not create a new corpus or model. Tables~\ref{tab:large-full} and~\ref{tab:large-tail} retain every configuration, including controls and metric reversals. Clean references on the same scored tokens are top-1/top-5/top-10 = 92.19/95.26/95.73\%, NLL = 0.6285, mean \(P(y)=88.72\)\%, Brier = 0.1053, exact-block recovery = 15.14\%, and \(P(y)>0.9\) for 84.12\% of tokens.
+
+\begin{table*}[t]
+\caption{\textbf{Complete large-audit reconstruction matrix.} Each row uses the same 32,768 tokens from 1,024 dispersed blocks. Top-$r$ and mean \(P(y)\) are percentages. Lower top-$r$ and \(P(y)\), and higher NLL and multiclass Brier score, indicate less accurate reconstruction. Bold values are unrounded column optima within each budget; they do not imply cross-metric or cross-budget dominance.}
+\label{tab:large-full}
+\centering\tiny
+\input{results/large_full_tabular.tex}
+\end{table*}
+
+\begin{table*}[t]
+\caption{\textbf{Complete block-recovery and confidence-tail matrix.} Exact block requires all 32 tokens; the second block metric requires at least 80\%. Lower block recovery and high-confidence fraction indicate less reconstruction. ECE measures attacker calibration and has no privacy-direction arrow; it is not used to declare a winning defense.}
+\label{tab:large-tail}
+\centering\centering\scriptsize
+\input{results/large_tail_tabular.tex}
+\end{table*}
+
+\begin{table*}[t]
+\caption{\textbf{Top-1 uncertainty for every large-audit configuration.} Intervals use 5,000 source-document-clustered bootstrap resamples. They quantify uncertainty on this model, corpus family, and public attacker; they are not privacy bounds or cross-model confidence statements.}
+\label{tab:large-ci}
+\centering\centering\scriptsize
+\input{results/large_ci_tabular.tex}
+\end{table*}
+
+\begin{table*}[t]
+\caption{\textbf{Descriptive decoy-construction statistics.} Real rate is the mean public-calibration frequency with which selected decoys occur as genuine experts. Identity entropy is normalized by \(\log_2 32\); unique experts and modal-set fraction are averaged over layers. These diagnostics explain concentration and diversity but are not privacy metrics.}
+\label{tab:large-mechanism}
+\centering\scriptsize
+\input{results/large_mechanism_tabular.tex}
+\end{table*}
+
+\begin{figure*}[t]
+\centering\includegraphics[width=\textwidth]{figures/large_paired_forest.pdf}
+\Description{Six horizontal paired confidence intervals for SCARF minus uniform, popular, or equal blend at four and twelve decoys, with a zero reference line and Holm-adjusted p-values.}
+\caption{\textbf{Paired document-clustered top-1 contrasts.} Negative differences favor SCARF and positive differences favor the comparator. Every pre-specified contrast is shown, including intervals that cross zero. Intervals quantify uncertainty on this corpus and attacker rather than providing a privacy bound.}
+\label{fig:large-paired-forest}
+\end{figure*}
+
+The independent analysis reloads every NPZ prediction array, recomputes every tabulated metric, compares it with both per-method and aggregate JSON summaries, verifies labels and document assignments against the pinned source slices, and checks real-route preservation and set uniqueness for all 49 constructions. It also recomputes decoy diversity and public-real-frequency diagnostics without using scored labels. Any mismatch stops table generation.
+
+\clearpage
+\section{Historical confirmation and component controls}
+For completeness, Table~\ref{tab:historical-main} reproduces the original primary comparison on the separate 8,192-token confirmation interval. These values are not pooled with the large audit because the two intervals have different clean reconstruction levels and document composition. Figure~\ref{fig:historical-budget} retains the original budget and uncertainty views, including the equal-blend reversal and the secondary-metric advantages of popular decoys.
+
+\begin{table*}[t]
+\caption{\textbf{Historical 8,192-token output-preserving comparison.} This is a split-integrity reproduction, not the large-audit estimate. Bold cells mark displayed column optima.}
+\label{tab:historical-main}
+\centering\scriptsize
+\input{results/main_tabular.tex}
+\end{table*}
+
+\begin{figure}[t]
+\centering\includegraphics[width=\columnwidth]{figures/budget.pdf}
+\Description{Historical budget response and phase portrait on the original confirmation interval.}
+\caption{\textbf{Historical final-confirmation budget response.} The phase portrait shows that top-1 ordering does not determine target probability and NLL ordering.}
+\label{fig:historical-budget}
+\end{figure}
+
+\clearpage
+\section{Defense-aware attack details}
+Every adaptive attacker starts from the same public checkpoint. All parameters in the multi-hot route encoder, positional embeddings, and six Transformer blocks are trainable: 34,286,808 parameters. The 153,614,592-parameter vocabulary projection is frozen. Each optimization step selects eight public sequences, resamples the relevant defense, computes full-vocabulary cross-entropy, clips global gradient norm at 1.0, and applies AdamW. The learning rate is \(10^{-5}\), with five warmup steps and decay over the final 20\% of steps (12 steps in the 60-step configuration). The original six runs use optimization seed 7,300. In every run with optimization seed \(s\), the adaptation defense generator uses \(s+d\); the expanded sweep uses \(s\in\{7{,}300,7{,}301,7{,}302\}\). Test observations use seed \(17{,}000+d\), matching the non-adaptive final run.
+
+\begin{table}[t]
+\caption{\textbf{Final-confirmation defense-aware results on identical before/after observations.} These are finite partially frozen attackers, not full-parameter or optimal-attacker bounds.}
+\label{tab:adaptive-supp}
+\centering\scriptsize
+\input{results/adaptive_tabular.tex}
+\end{table}
+
+Figure~\ref{fig:adaptive-supp} shows the six original optimization runs, with raw values faint and a five-step mean solid. The reported model is always the declared final-step endpoint; no best validation checkpoint is selected. The expanded matrix below adds two seeds at each 60-step budget, the new \(d=8\) condition, and 120-step runs at \(d\in\{4,12\}\). It reuses the historical confirmation interval strictly as a robustness audit. All 33 runs are retained.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\columnwidth]{figures/adaptive.pdf}
+\Description{Training losses and paired before-versus-after final-confirmation reconstruction for uniform, popular, and SCARF at four and twelve decoys.}
+\caption{\textbf{Defense-aware training and before/after reconstruction.} Line style distinguishes budget and color distinguishes defense. Changes can increase or decrease reconstruction; adaptation is not assumed to help the attacker monotonically.}
+\label{fig:adaptive-supp}
+\end{figure}
+
+\begin{table*}[t]
+\caption{\textbf{Sixty-step adaptation across three optimization seeds.} Entries summarize all three runs per method and budget with arithmetic mean, sample standard deviation, and range. The vocabulary projection remains frozen.}
+\label{tab:adaptive-expanded-summary}
+\centering\scriptsize
+\input{results/adaptive_expanded_summary_tabular.tex}
+\end{table*}
+
+\begin{table*}[t]
+\caption{\textbf{Every defense-aware adaptation run.} Within each configuration, published-attacker and adapted evaluation use identical observations; this table lists the adapted endpoints. No optimization seed or declared final-step endpoint is omitted. Top-1 and \(P(y)\) are percentages; lower values and higher NLL indicate less reconstruction by that finite attacker.}
+\label{tab:adaptive-expanded-runs}
+\centering\centering\scriptsize
+\input{results/adaptive_expanded_runs_tabular.tex}
+\end{table*}
+
+\begin{table*}[t]
+\caption{\textbf{Attack-step sensitivity at seed 7,300.} The 60- and 120-step runs use their respectively declared warmup and decay schedules; comparisons therefore measure the complete training configuration, not an isolated step-count variable.}
+\label{tab:adaptive-budget}
+\centering\scriptsize
+\input{results/adaptive_budget_tabular.tex}
+\end{table*}
+
+\clearpage
+\section{Highest-confidence residual cases}
+At \(d=4\), 67 of 8,192 tokens have true-label probability above 0.9. At \(d=12\), none does; the maximum is 0.1545. Table~\ref{tab:failures} lists the eight highest-probability tokens at \(d=12\), whether or not the top prediction is correct. This table is a residual-risk audit, not a synthetic-secret experiment. All text comes from the public OpenWebText confirmation interval.
+
+\begin{table}[t]
+\caption{\textbf{Eight highest true-label probabilities under final SCARF at \(d=12\).} High model confidence is not necessarily a correct reconstruction.}
+\label{tab:failures}
+\centering\scriptsize
+\input{results/failure_d12_tabular.tex}
+\end{table}
+
+\section{Analytical cost sensitivity}
+The main cost equation separates undefended latency \(T_0\), non-overlapped anchor cost \(\tau_a\), and scheduling cost \(\tau_s(d)\). Figure~\ref{fig:cost-supplement} plots only \(100Ld\tau_a/T_0\), after consistent unit conversion. Both axes are hypothetical ranges, not hardware measurements. Selection, overlap, cache hits, batching, and bandwidth contention can move a real system above or below a contour.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\columnwidth]{figures/cost_model.pdf}
+\Description{Two analytical contour plots relating hypothetical anchor-touch cost and undefended token latency to relative overhead at four and twelve decoys.}
+\caption{\textbf{Analytical anchor-touch overhead contours.} No experimental hardware latency is represented. Values illustrate sensitivity only and must not be cited as measured overhead.}
+\label{fig:cost-supplement}
+\end{figure}
+
+\clearpage
+\section{Reproduction commands}
+From the archive root, use Python 3.12, NumPy 2.2.5, PyTorch 2.8.0, \texttt{datasets} 3.6.0, \texttt{huggingface-hub} 0.36.2, and \texttt{transformers} 4.57.6. Set \texttt{SCARF\_HF\_BASE=https://hf-mirror.com} only if needed. \texttt{SCARF\_CKPT\_OUT} may point to storage that supports the 717~MiB checkpoint.
+\begingroup\scriptsize
+\begin{enumerate}[leftmargin=1.5em,itemsep=0.22em]
+\item Fetch and hash-check the public checkpoint:
+\begin{verbatim}
+python3 scripts/fetch_checkpoint.py
+\end{verbatim}
+\item Relearn the public saliency prior:
+\begin{verbatim}
+python3 scripts/learn_saliency.py --tokens 4096 \
+  --batch-size 4 --out results/public_saliency.npz
+\end{verbatim}
+\item Reproduce final SCARF without changing the reserved interval:
+\begin{verbatim}
+python3 scripts/evaluate_defenses.py \
+  --tokens 8192 --start 16384 --batch-size 8 \
+  --methods scarf3 --ds 1,2,4,8,12 \
+  --save-details --out results/reproduced_final.json
+\end{verbatim}
+\item In a separate copy of the archive, reproduce the historical baselines and component controls:
+\begin{verbatim}
+bash scripts/run_final_confirmation.sh
+\end{verbatim}
+\item Rebuild the large-audit routes, labels, and dispersed block selection, then rerun and independently verify the 49-configuration matrix:
+\begin{verbatim}
+python3 scripts/fetch_slice.py 100981377 131072
+python3 scripts/fetch_large_audit_labels.py
+python3 scripts/large_audit.py
+python3 scripts/analyze_large_audit.py
+\end{verbatim}
+\item Reproduce and independently analyze all adaptive configurations:
+\begin{verbatim}
+bash scripts/run_adaptive_expansion.sh
+python3 scripts/analyze_adaptive_expansion.py
+\end{verbatim}
+\item Regenerate historical figures, residual cases, and verification:
+\begin{verbatim}
+python3 scripts/make_figures.py
+python3 scripts/make_residual_cases.py
+python3 scripts/verify_results.py
+\end{verbatim}
+\end{enumerate}
+\endgroup
+To verify every included historical and expanded result without model inference or adaptive training, run \texttt{python3 scripts/verify\_all.py}. It writes \texttt{results/complete\_verification.json} only after all verification stages pass. The included \texttt{results/} directory is the immutable measurement record; reproduction should use a separate copy rather than overwrite reported outputs. Compile with \texttt{tectonic -X compile main.tex} and \texttt{tectonic -X compile supplement.tex}.
+
+\section*{Use of Generative AI}
+Kimi K3.1 (Moonshot AI) and OpenAI Codex (GPT-6) assisted with language editing, LaTeX and figure code drafting, reference-metadata checks, and deterministic consistency checks. They did not perform physical experiments, create human annotations, or invent or alter experimental measurements. Experimental values originate from the included raw computational outputs. Responsibility for the manuscript remains with the authors.
+\end{document}

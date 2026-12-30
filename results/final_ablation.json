@@ -1,0 +1,134 @@
+{
+  "config": {
+    "tokens": 8192,
+    "start": 32768,
+    "batch_size": 8,
+    "out": "/tmp/isca_security/final_ablation.json",
+    "methods": "popular,cover_independent,cover,cover_seq,replace",
+    "ds": "4,12",
+    "save_details": true
+  },
+  "token_start": 100964993,
+  "results": {
+    "clean": {
+      "top1": 0.9351806640625,
+      "top5": 0.963134765625,
+      "top10": 0.966796875,
+      "nll": 0.5229828357696533,
+      "mean_target_probability": 0.9011170864105225,
+      "median_target_probability": 0.9997387528419495,
+      "mean_margin": 8.81352424621582,
+      "tokens": 8192
+    },
+    "popular_d4": {
+      "top1": 0.5389404296875,
+      "top5": 0.695556640625,
+      "top10": 0.7349853515625,
+      "nll": 3.615236282348633,
+      "mean_target_probability": 0.3863569498062134,
+      "median_target_probability": 0.10821294784545898,
+      "mean_margin": 0.7073683738708496,
+      "tokens": 8192,
+      "route_fidelity": 1.0
+    },
+    "popular_d12": {
+      "top1": 0.0400390625,
+      "top5": 0.09423828125,
+      "top10": 0.109375,
+      "nll": 12.5311861038208,
+      "mean_target_probability": 0.000934440759010613,
+      "median_target_probability": 2.272683786941343e-06,
+      "mean_margin": -5.058045387268066,
+      "tokens": 8192,
+      "route_fidelity": 1.0
+    },
+    "cover_independent_d4": {
+      "top1": 0.57763671875,
+      "top5": 0.74609375,
+      "top10": 0.7880859375,
+      "nll": 3.4054884910583496,
+      "mean_target_probability": 0.3789937496185303,
+      "median_target_probability": 0.12524954974651337,
+      "mean_margin": 1.2453043460845947,
+      "tokens": 8192,
+      "route_fidelity": 1.0
+    },
+    "cover_independent_d12": {
+      "top1": 0.1025390625,
+      "top5": 0.20361328125,
+      "top10": 0.25390625,
+      "nll": 8.689064025878906,
+      "mean_target_probability": 0.019927773624658585,
+      "median_target_probability": 0.00011562865984160453,
+      "mean_margin": -3.7635064125061035,
+      "tokens": 8192,
+      "route_fidelity": 1.0
+    },
+    "cover_d4": {
+      "top1": 0.5076904296875,
+      "top5": 0.7027587890625,
+      "top10": 0.751220703125,
+      "nll": 3.8903675079345703,
+      "mean_target_probability": 0.33561843633651733,
+      "median_target_probability": 0.06098365783691406,
+      "mean_margin": 0.1420706808567047,
+      "tokens": 8192,
+      "route_fidelity": 1.0
+    },
+    "cover_d12": {
+      "top1": 0.1004638671875,
+      "top5": 0.2042236328125,
+      "top10": 0.25341796875,
+      "nll": 8.680049896240234,
+      "mean_target_probability": 0.02101077511906624,
+      "median_target_probability": 0.00011002093378920108,
+      "mean_margin": -3.879295587539673,
+      "tokens": 8192,
+      "route_fidelity": 1.0
+    },
+    "cover_seq_d4": {
+      "top1": 0.4786376953125,
+      "top5": 0.6920166015625,
+      "top10": 0.738525390625,
+      "nll": 4.111296653747559,
+      "mean_target_probability": 0.3121050298213959,
+      "median_target_probability": 0.046011440455913544,
+      "mean_margin": -0.31808021664619446,
+      "tokens": 8192,
+      "route_fidelity": 1.0
+    },
+    "cover_seq_d12": {
+      "top1": 0.1043701171875,
+      "top5": 0.2052001953125,
+      "top10": 0.253173828125,
+      "nll": 8.665067672729492,
+      "mean_target_probability": 0.02207096293568611,
+      "median_target_probability": 0.00011482562695164233,
+      "mean_margin": -3.872774124145508,
+      "tokens": 8192,
+      "route_fidelity": 1.0
+    },
+    "replace_p0.4": {
+      "top1": 0.3446044921875,
+      "top5": 0.510009765625,
+      "top10": 0.5643310546875,
+      "nll": 5.307586669921875,
+      "mean_target_probability": 0.23000770807266235,
+      "median_target_probability": 0.004775274079293013,
+      "mean_margin": -1.4497566223144531,
+      "tokens": 8192,
+      "route_fidelity": 0.6002044677734375
+    },
+    "replace_p1.2": {
+      "top1": 0.000244140625,
+      "top5": 0.001220703125,
+      "top10": 0.0023193359375,
+      "nll": 11.723339080810547,
+      "mean_target_probability": 4.444220394361764e-05,
+      "median_target_probability": 8.181399607565254e-06,
+      "mean_margin": -7.320396423339844,
+      "tokens": 8192,
+      "route_fidelity": 0.0
+    }
+  }
+}

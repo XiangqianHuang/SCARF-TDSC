@@ -1,0 +1,66 @@
+\RequirePackage[T1]{fontenc}
+\renewcommand{\encodingdefault}{T1}
+\documentclass[10pt,journal,twocolumn]{IEEEtran}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{mathtools}
+\usepackage{mathptmx}
+\usepackage{courier}
+\renewcommand{\bfdefault}{b}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{algorithm}
+\usepackage{algorithmic}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{seqsplit}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,calc,shapes.geometric,backgrounds}
+\definecolor{SCARFInk}{HTML}{20303C}
+\definecolor{SCARFTeal}{HTML}{167D8D}
+\definecolor{SCARFOrange}{HTML}{C65D21}
+\definecolor{SCARFSlate}{HTML}{55636F}
+\definecolor{SCARFMist}{HTML}{EAF5F4}
+\newcommand{\method}{\textbf{SCARF}}
+\newcommand{\Description}[1]{}
+\setlength{\emergencystretch}{2em}
+\setlist[itemize]{leftmargin=1.4em,itemsep=0.15em,topsep=0.2em}
+\input{results/macros.tex}
+\input{results/large_macros.tex}
+\input{results/adaptive_expanded_macros.tex}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue,bookmarks=true,bookmarksnumbered=true,unicode=true]{hyperref}
+\hypersetup{pdftitle={Attack-Aware Obfuscation of Mixture-of-Experts Routing Telemetry With Exact Output Preservation},pdfauthor={Xiangqian Huang},pdfsubject={IEEE TDSC Regular Paper},pdfkeywords={mixture of experts, routing privacy, sequence inversion, decoy experts, saliency calibration}}
+
+\begin{document}
+\title{Attack-Aware Obfuscation of Mixture-of-Experts Routing Telemetry With Exact Output Preservation}
+\author{Xiangqian Huang\thanks{Xiangqian Huang is with Zhejiang Yuexiu University of Foreign Languages, Shaoxing, China (e-mail: 2332671@stu.zyufl.edu.cn).}}
+\markboth{IEEE Transactions on Dependable and Secure Computing}{Xiangqian Huang: Attack-Aware Obfuscation of MoE Routing Telemetry}
+\maketitle
+
+\begin{abstract}
+\input{sections/abstract.tex}
+\end{abstract}
+\begin{IEEEkeywords}
+Decoy experts, large language model privacy, mixture of experts, routing obfuscation, saliency calibration, sequence inversion.
+\end{IEEEkeywords}
+
+\input{sections/introduction.tex}
+\input{sections/threat_model.tex}
+\input{sections/design.tex}
+\input{sections/evaluation.tex}
+\input{sections/discussion.tex}
+\input{sections/conclusion.tex}
+
+\section*{Data and Code Availability}
+The routing records are publicly available as \texttt{anpaurehf/\allowbreak openwebexpertselections} at fixed commit \texttt{\seqsplit{c1cdc53e1e49e886d0a37183f3a48329f954d0ba}}; aligned text is regenerated from \texttt{vietgpt/\allowbreak openwebtext\_en} at revision \texttt{\seqsplit{2c684932f00d2f597d6f03bff34e26d1f8818079}}. The accompanying GitHub-ready artifact contains the exact local slices, hashes, public-saliency prior, raw JSON/NPZ measurements, figure sources, and independent verification scripts. A supplied script retrieves the public attack checkpoint and checks SHA-256 \texttt{\seqsplit{cdd543a72c69c4fb09af82551627dca7ef79a1d750e257e972b731c27cc5c9ef}}; the 717~MiB checkpoint is not duplicated in the archive.
+
+\section*{Use of Generative AI}
+Kimi K3.1 (Moonshot AI) and OpenAI Codex (GPT-6) assisted with academic language editing, LaTeX and figure code drafting, reference-metadata checks, and deterministic consistency checks. They did not perform physical experiments, create human annotations, or invent or alter experimental measurements. Responsibility for the manuscript remains with the authors.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+\end{document}

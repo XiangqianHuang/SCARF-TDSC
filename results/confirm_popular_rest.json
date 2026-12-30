@@ -1,0 +1,69 @@
+{
+  "config": {
+    "tokens": 8192,
+    "start": 40960,
+    "batch_size": 8,
+    "out": "results/confirm_popular_rest.json",
+    "checkpoint": "/tmp/scarf_inverter_v5.pt",
+    "methods": "popular",
+    "ds": "2,4,8,12",
+    "save_details": true
+  },
+  "token_start": 100973185,
+  "results": {
+    "clean": {
+      "top1": 0.9375,
+      "top5": 0.960205078125,
+      "top10": 0.9647216796875,
+      "nll": 0.5378068089485168,
+      "mean_target_probability": 0.9013980627059937,
+      "median_target_probability": 0.999754011631012,
+      "mean_margin": 8.890168190002441,
+      "tokens": 8192
+    },
+    "popular_d2": {
+      "top1": 0.8084716796875,
+      "top5": 0.8941650390625,
+      "top10": 0.909912109375,
+      "nll": 1.4840738773345947,
+      "mean_target_probability": 0.7076507210731506,
+      "median_target_probability": 0.9854442477226257,
+      "mean_margin": 5.4574151039123535,
+      "tokens": 8192,
+      "route_fidelity": 1.0
+    },
+    "popular_d4": {
+      "top1": 0.569580078125,
+      "top5": 0.7091064453125,
+      "top10": 0.750244140625,
+      "nll": 3.4478280544281006,
+      "mean_target_probability": 0.40615564584732056,
+      "median_target_probability": 0.14843428134918213,
+      "mean_margin": 1.0658278465270996,
+      "tokens": 8192,
+      "route_fidelity": 1.0
+    },
+    "popular_d8": {
+      "top1": 0.3095703125,
+      "top5": 0.4378662109375,
+      "top10": 0.4755859375,
+      "nll": 8.175567626953125,
+      "mean_target_probability": 0.055784061551094055,
+      "median_target_probability": 0.00024504089378751814,
+      "mean_margin": -2.0548548698425293,
+      "tokens": 8192,
+      "route_fidelity": 1.0
+    },
+    "popular_d12": {
+      "top1": 0.049560546875,
+      "top5": 0.1124267578125,
+      "top10": 0.1314697265625,
+      "nll": 12.295726776123047,
+      "mean_target_probability": 0.0013948403066024184,
+      "median_target_probability": 2.8285649023018777e-06,
+      "mean_margin": -4.850028038024902,
+      "tokens": 8192,
+      "route_fidelity": 1.0
+    }
+  }
+}

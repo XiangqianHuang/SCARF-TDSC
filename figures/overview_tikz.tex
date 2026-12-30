@@ -1,0 +1,48 @@
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+  x=1cm,y=1cm,
+  font=\sffamily\scriptsize,
+  panel/.style={draw=SCARFSlate!35,rounded corners=4pt,fill=SCARFSlate!3,line width=.7pt},
+  box/.style={draw=SCARFInk,rounded corners=3pt,fill=white,line width=.8pt,align=center,minimum height=.77cm,inner sep=4pt},
+  real/.style={draw=SCARFTeal!90!black,fill=SCARFMist,line width=1pt},
+  decoy/.style={draw=SCARFOrange!90!black,fill=SCARFOrange!8,line width=1pt},
+  neutral/.style={draw=SCARFSlate!80!black,fill=SCARFSlate!5,line width=.9pt},
+  flow/.style={-{Latex[length=2mm]},draw=SCARFInk,line width=.9pt},
+  rflow/.style={-{Latex[length=2mm]},draw=SCARFTeal!90!black,line width=1.1pt},
+  dflow/.style={-{Latex[length=2mm]},draw=SCARFOrange!90!black,line width=1.1pt},
+  stage/.style={font=\small\bfseries,text=SCARFInk},
+  sub/.style={font=\tiny,text=SCARFSlate,align=center}
+]
+% Three stages: public calibration, output-preserving online construction, observation.
+\node[panel,minimum width=5.0cm,minimum height=3.55cm,anchor=north west] at (0,0) {};
+\node[panel,minimum width=5.8cm,minimum height=3.55cm,anchor=north west] at (5.2,0) {};
+\node[panel,minimum width=4.5cm,minimum height=3.55cm,anchor=north west] at (11.2,0) {};
+
+\node[stage,anchor=west] at (.22,-.28) {1. OFFLINE CALIBRATION};
+\node[box,text width=3.65cm] (samples) at (2.5,-.92) {4,096 public routes\\+ aligned token labels};
+\node[box,text width=3.65cm] (gradient) at (2.5,-1.90) {Published inverter\\NLL gradient on route inputs};
+\node[box,decoy,text width=3.65cm] (ranking) at (2.5,-2.88) {Frozen per-layer saliency ranking\\$24\times32$ expert scores};
+\draw[flow] (samples) -- (gradient);
+\draw[flow] (gradient) -- (ranking);
+
+\node[stage,anchor=west] at (5.42,-.28) {2. ONLINE CONSTRUCTION};
+\node[box,real,text width=2.0cm] (router) at (8.1,-.92) {Input token\\+ top-4 router};
+\node[box,real,text width=2.1cm] (realpath) at (6.65,-1.98) {Original experts\\and router weights};
+\node[box,decoy,text width=2.35cm] (decoypath) at (9.55,-1.98) {Top-$d$ ranked\\absent identities};
+\node[box,real,text width=2.1cm] (output) at (6.65,-2.91) {Original numerical\\output unchanged};
+\node[box,decoy,text width=2.35cm] (footprint) at (9.55,-2.91) {Read-only identity events\\zero decoy expert math};
+\draw[rflow] (router.south west) -- (realpath.north);
+\draw[dflow] (router.south east) -- (decoypath.north);
+\draw[rflow] (realpath) -- (output);
+\draw[dflow] (decoypath) -- (footprint);
+\draw[dflow,dashed] (ranking.east) -- ++(.28,0) |- (decoypath.west);
+
+\node[stage,anchor=west] at (11.42,-.28) {3. OBSERVER};
+\node[box,neutral,text width=3.35cm,minimum height=.92cm] (observed) at (13.45,-1.25) {Untagged observed sets\\$O_{p,l}=R_{p,l}\cup D_{p,l}$};
+\node[box,neutral,text width=3.35cm,minimum height=.86cm] (attacker) at (13.45,-2.45) {Published or adapted\\sequence inverter};
+\draw[flow] (observed) -- node[right,font=\tiny,text=SCARFSlate]{reconstruction} (attacker);
+\draw[rflow] (router.east) -- ++(.42,0) |- node[pos=.72,above,font=\tiny,text=SCARFTeal!90!black] {$R_{p,l}$} (observed.north west);
+\draw[dflow] (footprint.east) -- ++(.22,0) |- node[pos=.65,below,font=\tiny,text=SCARFOrange!90!black] {$D_{p,l}$} (observed.south west);
+\node[sub] at (13.45,-3.18) {24 layers; 32 token positions};
+\end{tikzpicture}%
+}

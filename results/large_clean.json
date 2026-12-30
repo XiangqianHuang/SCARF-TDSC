@@ -1,0 +1,34 @@
+{
+  "config": {
+    "checkpoint": "/tmp/scarf_inverter_v5.pt",
+    "batch_size": 8,
+    "methods": "uniform,popular,sblend50,scarf3,cover_seq_min,saliency_negative,saliency_layer_shuffle"
+  },
+  "source_token_start": 100981377,
+  "selection": {
+    "source_token_start": 100981377,
+    "source_tokens": 131072,
+    "selection_seed": 20261201,
+    "selected_blocks": 1024,
+    "scored_tokens": 32768,
+    "selected_block_sha256": "08146382b515f8b1b24058999f4e65a45d87218aa6f21d7cfeaeabe36f336bec"
+  },
+  "results": {
+    "clean": {
+      "top1": 0.92193603515625,
+      "top5": 0.95257568359375,
+      "top10": 0.957275390625,
+      "nll": 0.6285488605499268,
+      "mean_target_probability": 0.887192964553833,
+      "median_target_probability": 0.9996052384376526,
+      "brier": 0.10526634752750397,
+      "block_exact_recovery": 0.1513671875,
+      "block_at_least_80pct_recovery": 0.955078125,
+      "target_probability_above_0.9": 0.841156005859375,
+      "top1_ece_10bin": 0.019606996806942376,
+      "tokens": 32768,
+      "blocks": 1024,
+      "route_fidelity": 1.0
+    }
+  }
+}

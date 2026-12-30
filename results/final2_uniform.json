@@ -1,0 +1,80 @@
+{
+  "config": {
+    "tokens": 8192,
+    "start": 16384,
+    "batch_size": 8,
+    "out": "results/final2_uniform.json",
+    "checkpoint": "/tmp/scarf_inverter_v5.pt",
+    "methods": "uniform",
+    "ds": "1,2,4,8,12",
+    "save_details": true
+  },
+  "token_start": 100948609,
+  "results": {
+    "clean": {
+      "top1": 0.8592529296875,
+      "top5": 0.9053955078125,
+      "top10": 0.91357421875,
+      "nll": 1.1832962036132812,
+      "mean_target_probability": 0.8057314157485962,
+      "median_target_probability": 0.9982115626335144,
+      "mean_margin": 6.787363052368164,
+      "tokens": 8192
+    },
+    "uniform_d1": {
+      "top1": 0.794921875,
+      "top5": 0.8729248046875,
+      "top10": 0.8870849609375,
+      "nll": 1.6604218482971191,
+      "mean_target_probability": 0.7035215497016907,
+      "median_target_probability": 0.9786216020584106,
+      "mean_margin": 4.97479772567749,
+      "tokens": 8192,
+      "route_fidelity": 1.0
+    },
+    "uniform_d2": {
+      "top1": 0.70751953125,
+      "top5": 0.8228759765625,
+      "top10": 0.8463134765625,
+      "nll": 2.340012550354004,
+      "mean_target_probability": 0.5746895670890808,
+      "median_target_probability": 0.7935953140258789,
+      "mean_margin": 3.225130081176758,
+      "tokens": 8192,
+      "route_fidelity": 1.0
+    },
+    "uniform_d4": {
+      "top1": 0.5230712890625,
+      "top5": 0.685791015625,
+      "top10": 0.7283935546875,
+      "nll": 4.037888526916504,
+      "mean_target_probability": 0.32178235054016113,
+      "median_target_probability": 0.05153462663292885,
+      "mean_margin": 0.5123386383056641,
+      "tokens": 8192,
+      "route_fidelity": 1.0
+    },
+    "uniform_d8": {
+      "top1": 0.236328125,
+      "top5": 0.3861083984375,
+      "top10": 0.443359375,
+      "nll": 7.0144944190979,
+      "mean_target_probability": 0.07749362289905548,
+      "median_target_probability": 0.0006573193822987378,
+      "mean_margin": -2.4599132537841797,
+      "tokens": 8192,
+      "route_fidelity": 1.0
+    },
+    "uniform_d12": {
+      "top1": 0.09814453125,
+      "top5": 0.1942138671875,
+      "top10": 0.2357177734375,
+      "nll": 8.869640350341797,
+      "mean_target_probability": 0.020253151655197144,
+      "median_target_probability": 8.613693353254348e-05,
+      "mean_margin": -3.9208693504333496,
+      "tokens": 8192,
+      "route_fidelity": 1.0
+    }
+  }
+}

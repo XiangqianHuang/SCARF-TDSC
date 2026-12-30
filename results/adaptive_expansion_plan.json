@@ -1,0 +1,41 @@
+{
+  "status": "frozen_before_adaptive_expansion",
+  "date": "2026-12-01",
+  "purpose": "Assess optimization-seed variability and attack-budget sensitivity; not a claim of full-parameter or optimal attack.",
+  "methods": ["uniform", "popular", "scarf3"],
+  "seed_sweep": {
+    "budgets": [4, 8, 12],
+    "seeds": [7300, 7301, 7302],
+    "steps": 60,
+    "existing_runs_retained": "The six final2 adaptive runs are seed 7300 at d=4 and d=12.",
+    "new_runs": 21,
+    "reporting": "All individual runs, arithmetic mean, sample standard deviation, minimum and maximum; no seed selection."
+  },
+  "budget_sweep": {
+    "budgets": [4, 12],
+    "seeds": [7300],
+    "steps": [60, 120],
+    "new_runs": 6,
+    "reporting": "Paired before/after observations at each attack budget; schedules use the declared total step count."
+  },
+  "fixed_training": {
+    "batch_size": 8,
+    "optimizer": "AdamW",
+    "learning_rate": 1e-5,
+    "warmup_steps": 5,
+    "decay": "final 20 percent",
+    "gradient_clip": 1.0,
+    "adaptation_local_interval": [0, 8192],
+    "test_local_interval": [32768, 40960],
+    "test_tokens": 8192,
+    "test_observation_seed_rule": "17000+d",
+    "trainable_parameters": 34286808,
+    "frozen_vocabulary_projection_parameters": 153614592
+  },
+  "limitations": [
+    "The vocabulary projection remains frozen in every run.",
+    "Three seeds do not establish an optimization or privacy bound.",
+    "The original 8192-token confirmation interval is reused for this robustness audit and is not described as newly untouched.",
+    "No result is used to alter SCARF or select a preferred adaptive seed."
+  ]
+}

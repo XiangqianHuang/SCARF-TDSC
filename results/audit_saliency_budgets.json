@@ -1,0 +1,58 @@
+{
+  "config": {
+    "tokens": 8192,
+    "start": 40960,
+    "batch_size": 8,
+    "out": "results/audit_saliency_budgets.json",
+    "checkpoint": "/tmp/scarf_inverter_v5.pt",
+    "methods": "saliency",
+    "ds": "1,2,8",
+    "save_details": true
+  },
+  "token_start": 100973185,
+  "results": {
+    "clean": {
+      "top1": 0.9375,
+      "top5": 0.960205078125,
+      "top10": 0.9647216796875,
+      "nll": 0.5378068089485168,
+      "mean_target_probability": 0.9013980627059937,
+      "median_target_probability": 0.999754011631012,
+      "mean_margin": 8.890168190002441,
+      "tokens": 8192
+    },
+    "saliency_d1": {
+      "top1": 0.832763671875,
+      "top5": 0.923828125,
+      "top10": 0.937744140625,
+      "nll": 1.3769571781158447,
+      "mean_target_probability": 0.6969583034515381,
+      "median_target_probability": 0.9653514623641968,
+      "mean_margin": 5.240414142608643,
+      "tokens": 8192,
+      "route_fidelity": 1.0
+    },
+    "saliency_d2": {
+      "top1": 0.6414794921875,
+      "top5": 0.7791748046875,
+      "top10": 0.8116455078125,
+      "nll": 3.5169928073883057,
+      "mean_target_probability": 0.3638645112514496,
+      "median_target_probability": 0.13423553109169006,
+      "mean_margin": 1.530177354812622,
+      "tokens": 8192,
+      "route_fidelity": 1.0
+    },
+    "saliency_d8": {
+      "top1": 0.05078125,
+      "top5": 0.134765625,
+      "top10": 0.17822265625,
+      "nll": 9.559818267822266,
+      "mean_target_probability": 0.002858515363186598,
+      "median_target_probability": 5.851194873685017e-05,
+      "mean_margin": -4.250351905822754,
+      "tokens": 8192,
+      "route_fidelity": 1.0
+    }
+  }
+}

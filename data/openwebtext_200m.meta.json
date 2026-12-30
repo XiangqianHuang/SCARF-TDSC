@@ -1,0 +1,13 @@
+{
+  "dataset": "vietgpt/openwebtext_en",
+  "model": "openai/gpt-oss-20b",
+  "max_tokens": 200000000,
+  "seq_len": 32,
+  "topk": 4,
+  "num_layers": 24,
+  "num_experts": 32,
+  "index_dtype": "uint16",
+  "score_dtype": "<class 'numpy.float16'>",
+  "output_indices": "openwebtext_200m_idx.npy",
+  "output_scores": "openwebtext_200m_val.npy"
+}

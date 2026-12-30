@@ -1,0 +1,37 @@
+# Model checkpoints and large external weights
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+
+# Python caches and environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# LaTeX intermediate files
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.xdv
+
+# Visual QA and local packaging
+qa-main/
+qa-supplement/
+qa-*/
+*.zip
+
+# OS and editor files
+.DS_Store
+*.swp
+*~
+
+# Historical process markers; JSON/NPZ measurements remain tracked
+results/*.pid
+results/*_COMPLETE

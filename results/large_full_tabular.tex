@@ -1,0 +1,61 @@
+\begin{tabular}{@{}llrrrrrr@{}}
+\toprule
+Method & $d$ & Top-1 (\%) $\downarrow$ & Top-5 (\%) $\downarrow$ & Top-10 (\%) $\downarrow$ & NLL $\uparrow$ & $P(y)$ (\%) $\downarrow$ & Brier $\uparrow$ \\
+\midrule
+Uniform & 1 & 86.88 & 93.28 & 94.18 & 0.994 & 79.433 & 0.190 \\
+Popular & 1 & 87.61 & 93.40 & 94.27 & 0.917 & 82.084 & 0.172 \\
+Equal blend & 1 & 80.80 & 89.67 & 91.30 & 1.557 & 68.712 & 0.289 \\
+\method{} & 1 & 80.71 & 90.10 & 91.71 & 1.605 & 66.690 & 0.302 \\
+Sequence cover & 1 & 85.13 & 92.53 & 93.56 & 1.096 & 77.417 & 0.214 \\
+Negative saliency & 1 & \textbf{72.52} & \textbf{84.09} & \textbf{86.62} & \textbf{2.033} & \textbf{60.966} & \textbf{0.377} \\
+Layer-shuffled saliency & 1 & 89.81 & 94.42 & 95.12 & 0.807 & 83.807 & 0.147 \\
+\midrule
+Uniform & 2 & 79.39 & 89.34 & 91.09 & 1.568 & 66.950 & 0.305 \\
+Popular & 2 & 77.16 & 87.41 & 89.18 & 1.760 & 66.333 & 0.323 \\
+Equal blend & 2 & 65.41 & 78.99 & 81.77 & 3.174 & 42.144 & 0.533 \\
+\method{} & 2 & 60.32 & 75.26 & 78.38 & \textbf{3.900} & \textbf{32.177} & \textbf{0.626} \\
+Sequence cover & 2 & 71.19 & 84.92 & 87.40 & 2.149 & 58.823 & 0.414 \\
+Negative saliency & 2 & \textbf{60.03} & \textbf{73.80} & \textbf{77.39} & 3.128 & 45.310 & 0.527 \\
+Layer-shuffled saliency & 2 & 77.63 & 87.63 & 89.63 & 1.769 & 63.769 & 0.331 \\
+\midrule
+Uniform & 4 & 61.12 & 77.39 & 81.05 & 3.123 & 40.853 & 0.557 \\
+Popular & 4 & 52.38 & 67.24 & 71.28 & 3.800 & 37.335 & 0.608 \\
+Equal blend & 4 & 45.03 & 59.77 & 63.86 & 5.355 & 17.940 & 0.779 \\
+\method{} & 4 & \textbf{22.20} & \textbf{39.77} & \textbf{46.22} & \textbf{7.860} & \textbf{3.748} & \textbf{0.950} \\
+Sequence cover & 4 & 43.72 & 65.37 & 70.64 & 4.520 & 28.152 & 0.775 \\
+Negative saliency & 4 & 37.58 & 50.65 & 55.04 & 5.677 & 16.498 & 0.802 \\
+Layer-shuffled saliency & 4 & 54.90 & 71.45 & 75.30 & 3.859 & 32.948 & 0.636 \\
+\midrule
+Uniform & 8 & 28.42 & 45.26 & 51.43 & 6.335 & 10.376 & 0.879 \\
+Popular & 8 & 26.72 & 41.05 & 45.25 & 8.330 & 4.347 & 0.938 \\
+Equal blend & 8 & 10.59 & 24.36 & 30.40 & 9.414 & 1.000 & 0.985 \\
+\method{} & 8 & \textbf{4.67} & \textbf{11.20} & \textbf{14.51} & \textbf{9.755} & \textbf{0.248} & \textbf{0.996} \\
+Sequence cover & 8 & 20.72 & 36.73 & 43.11 & 7.135 & 7.091 & 0.935 \\
+Negative saliency & 8 & 14.97 & 26.36 & 31.27 & 7.868 & 2.389 & 0.969 \\
+Layer-shuffled saliency & 8 & 44.66 & 59.38 & 63.39 & 5.319 & 19.263 & 0.769 \\
+\midrule
+Uniform & 12 & 11.87 & 22.89 & 27.81 & 8.411 & 2.607 & 0.972 \\
+Popular & 12 & 3.27 & 7.86 & 9.70 & 12.712 & 0.072 & 0.999 \\
+Equal blend & 12 & \textbf{1.45} & \textbf{4.25} & \textbf{5.87} & \textbf{13.064} & \textbf{0.004} & \textbf{1.000} \\
+\method{} & 12 & 1.50 & 4.96 & 7.02 & 10.948 & 0.035 & 0.999 \\
+Sequence cover & 12 & 9.05 & 19.16 & 23.72 & 8.836 & 1.931 & 0.985 \\
+Negative saliency & 12 & 5.92 & 13.60 & 17.35 & 8.812 & 0.381 & 0.999 \\
+Layer-shuffled saliency & 12 & 13.29 & 26.18 & 31.78 & 8.108 & 1.140 & 0.982 \\
+\midrule
+Uniform & 16 & 4.61 & 10.50 & 13.83 & 9.771 & 0.704 & 0.996 \\
+Popular & 16 & 1.84 & 4.28 & 4.92 & \textbf{13.804} & 0.018 & 1.000 \\
+Equal blend & 16 & 1.03 & \textbf{2.45} & \textbf{3.21} & 12.846 & \textbf{0.004} & 1.000 \\
+\method{} & 16 & \textbf{0.57} & 3.06 & 4.72 & 10.788 & 0.017 & 1.000 \\
+Sequence cover & 16 & 3.70 & 8.92 & 11.84 & 10.023 & 0.500 & 0.999 \\
+Negative saliency & 16 & 1.98 & 5.67 & 8.91 & 9.274 & 0.169 & \textbf{1.004} \\
+Layer-shuffled saliency & 16 & 3.81 & 9.11 & 11.87 & 10.263 & 0.065 & 0.999 \\
+\midrule
+Uniform & 20 & 2.01 & 4.91 & 6.76 & 10.680 & 0.249 & 1.001 \\
+Popular & 20 & 0.98 & 4.29 & 5.82 & 12.129 & 0.015 & 1.000 \\
+Equal blend & 20 & \textbf{0.19} & \textbf{0.58} & \textbf{1.01} & \textbf{12.210} & \textbf{0.004} & 1.000 \\
+\method{} & 20 & 0.36 & 1.45 & 2.66 & 11.029 & 0.013 & 1.000 \\
+Sequence cover & 20 & 1.52 & 4.19 & 5.93 & 10.847 & 0.173 & \textbf{1.002} \\
+Negative saliency & 20 & 1.86 & 5.31 & 7.43 & 9.808 & 0.114 & 0.999 \\
+Layer-shuffled saliency & 20 & 0.62 & 1.49 & 2.04 & 12.093 & 0.011 & 1.000 \\
+\bottomrule
+\end{tabular}
