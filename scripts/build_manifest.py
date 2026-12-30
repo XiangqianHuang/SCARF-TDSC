@@ -75,7 +75,8 @@ def main():
             'email': '2332671@stu.zyufl.edu.cn',
         }],
         'anonymous_placeholder_retained': False,
-        'public_repository_url_asserted': False,
+        'public_repository_url_asserted': True,
+        'public_repository_url': 'https://github.com/XiangqianHuang/SCARF-TDSC',
         'template': {
             'class': 'IEEEtran.cls',
             'version': '1.8b',
