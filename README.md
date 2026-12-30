@@ -1,6 +1,6 @@
 # SCARF — IEEE TDSC Submission and Reproduction Artifact
 
-This artifact contains the LaTeX sources, bundled PDFs, fixed local data slices, raw JSON/NPZ measurements, figure generators, and independent checks for **“Attack-Aware Obfuscation of Mixture-of-Experts Routing Telemetry With Exact Output Preservation.”** The archive root is intended to be GitHub-ready.
+The public repository is [XiangqianHuang/SCARF-TDSC](https://github.com/XiangqianHuang/SCARF-TDSC). Release [v1.0.0](https://github.com/XiangqianHuang/SCARF-TDSC/releases/tag/untagged-23a695af8233357be0e4) contains the complete 255-file LaTeX, code, data, and verification archive, plus the compiled manuscript and supplement PDFs. The paper is **“Attack-Aware Obfuscation of Mixture-of-Experts Routing Telemetry With Exact Output Preservation.”**
 
 The manuscript is formatted with the bundled official `IEEEtran.cls` and `IEEEtran.bst`. The main paper is 8 pages and the separate supplement is 13 pages. The GitHub repository name requested for publication is `XiangqianHuang/SCARF-TDSC`.
 
@@ -92,9 +92,9 @@ bash scripts/run_adaptive_expansion.sh
 
 Then regenerate analyses and figures with `python3 scripts/verify_all.py`. The original experiments were CPU-only research runs. Do not interpret Python construction time as production serving latency, and do not describe partially frozen adaptation as full-parameter fine-tuning.
 
-## Target public GitHub repository
+## Public GitHub repository
 
-The requested repository name is `XiangqianHuang/SCARF-TDSC`. It is intended to include the exact route slices, analysis outputs, tokenizer metadata, code, figures, paper, and supplement. The approximately 717 MiB attack checkpoint is excluded and can be fetched with `scripts/fetch_checkpoint.py`. The included workflow compiles both PDFs, checks the result, and preserves the compiled PDFs and refreshed provenance as an Actions artifact.
+The `main` branch provides the manuscript source, code, and compact artifact files. The complete 255-file archive is attached to [Release v1.0.0](https://github.com/XiangqianHuang/SCARF-TDSC/releases/tag/untagged-23a695af8233357be0e4), including the exact route slices, tokenizer, raw JSON/NPZ measurements, figures, full LaTeX sources, and verification scripts. The approximately 717 MiB attack checkpoint is excluded and can be fetched with `scripts/fetch_checkpoint.py`. The archive's workflow compiles both PDFs and runs the summary-only verifier.
 
 ## License and third-party materials
 
